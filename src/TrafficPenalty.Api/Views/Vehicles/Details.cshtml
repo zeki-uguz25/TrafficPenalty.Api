@@ -1,0 +1,36 @@
+@model TrafficPenalty.Application.Handlers.Vehicles.Queries.GetVehicleDetailQueryResponse
+@using TrafficPenalty.Application.Handlers.Vehicles.Permissions
+@{
+    ViewData["Title"] = "Araç Detayı";
+}
+
+<h2>Araç Detayı</h2>
+
+<dl>
+    <dt>Plaka</dt>
+    <dd>@Model.PlateNumber</dd>
+
+    <dt>Araç Tipi</dt>
+    <dd>@Model.VehicleType</dd>
+
+    <dt>Marka</dt>
+    <dd>@Model.Brand</dd>
+
+    <dt>Model</dt>
+    <dd>@Model.Model</dd>
+
+    <dt>Oluşturulma Tarihi</dt>
+    <dd>@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+
+    @if (Model.UpdatedAt.HasValue)
+    {
+        <dt>Son Güncelleme</dt>
+        <dd>@Model.UpdatedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
+    }
+</dl>
+
+@if (User.HasClaim("permission", VehiclePermissions.Update))
+{
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a>
+}
+<a asp-action="Index" class="btn btn-link">Listeye Dön</a>

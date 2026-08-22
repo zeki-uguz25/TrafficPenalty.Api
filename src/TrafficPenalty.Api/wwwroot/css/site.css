@@ -171,3 +171,27 @@ table th, table td {
 .badge-onayda { background-color: #d97706; }
 .badge-tamamlandi { background-color: #16a34a; }
 .badge-reddedildi { background-color: #dc2626; }
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+dl {
+    background-color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    max-width: 480px;
+}
+
+dt {
+    font-weight: 600;
+    margin-top: 0.75rem;
+}
+
+dd {
+    margin-left: 0;
+    color: #374151;
+}
