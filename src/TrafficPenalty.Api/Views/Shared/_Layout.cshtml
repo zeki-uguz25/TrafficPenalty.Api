@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trafik Cezası Yönetim Modülü</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Trafik Cezası Yönetim Modülü</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <ul class="navbar-nav">
+                        <li><a asp-controller="Vehicles" asp-action="Index">Araçlar</a></li>
+                        <li><a asp-controller="Penalties" asp-action="Index">Cezalar</a></li>
+                    </ul>
+                    <form asp-controller="Auths" asp-action="Logout" method="post" class="logout-form">
+                        <span class="user-name">@User.Identity.Name</span>
+                        <button type="submit" class="btn btn-link">Çıkış Yap</button>
+                    </form>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <div class="container main-content">
+        @RenderBody()
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Trafik Cezası Yönetim Modülü
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

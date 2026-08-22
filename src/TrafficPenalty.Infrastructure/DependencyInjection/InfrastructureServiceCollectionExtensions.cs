@@ -2,6 +2,8 @@ using Microsoft.Extensions.DependencyInjection;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Handlers.Auths.Commands;
+using TrafficPenalty.Application.Handlers.Auths.Queries;
 using TrafficPenalty.Application.Handlers.Penalties.Commands;
 using TrafficPenalty.Application.Handlers.Penalties.Queries;
 using TrafficPenalty.Application.Handlers.Vehicles.Commands;
@@ -17,11 +19,17 @@ public static class InfrastructureServiceCollectionExtensions
     {
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ISignInService, SignInService>();
 
         services.AddScoped<IVehicleRepository, VehicleRepository>();
         services.AddScoped<IPenaltyRepository, PenaltyRepository>();
+        services.AddScoped<IUserRoleRepository, UserRoleRepository>();
 
         services.AddScoped<ISender, Sender>();
+
+        services.AddScoped<ICommandHandler<LoginCommandRequest, bool>, LoginCommandHandler>();
+        services.AddScoped<ICommandHandler<LogoutCommandRequest, bool>, LogoutCommandHandler>();
+        services.AddScoped<IQueryHandler<GetUserPermissionsQueryRequest, List<string>>, GetUserPermissionsQueryHandler>();
 
         services.AddScoped<ICommandHandler<CreateVehicleCommandRequest, int>, CreateVehicleCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateVehicleCommandRequest, bool>, UpdateVehicleCommandHandler>();
