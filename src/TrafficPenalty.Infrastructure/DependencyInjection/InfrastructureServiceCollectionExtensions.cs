@@ -1,0 +1,40 @@
+using Microsoft.Extensions.DependencyInjection;
+using TrafficPenalty.Application.Abstractions.Repositories;
+using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Handlers.Penalties.Commands;
+using TrafficPenalty.Application.Handlers.Penalties.Queries;
+using TrafficPenalty.Application.Handlers.Vehicles.Commands;
+using TrafficPenalty.Application.Handlers.Vehicles.Queries;
+using TrafficPenalty.Infrastructure.Repositories;
+using TrafficPenalty.Infrastructure.Services;
+
+namespace TrafficPenalty.Infrastructure.DependencyInjection;
+
+public static class InfrastructureServiceCollectionExtensions
+{
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection services)
+    {
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddScoped<IVehicleRepository, VehicleRepository>();
+        services.AddScoped<IPenaltyRepository, PenaltyRepository>();
+
+        services.AddScoped<ISender, Sender>();
+
+        services.AddScoped<ICommandHandler<CreateVehicleCommandRequest, int>, CreateVehicleCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdateVehicleCommandRequest, bool>, UpdateVehicleCommandHandler>();
+        services.AddScoped<IQueryHandler<GetVehiclesQueryRequest, List<GetVehiclesQueryResponse>>, GetVehiclesQueryHandler>();
+        services.AddScoped<IQueryHandler<GetVehicleDetailQueryRequest, GetVehicleDetailQueryResponse?>, GetVehicleDetailQueryHandler>();
+
+        services.AddScoped<ICommandHandler<CreatePenaltyCommandRequest, int>, CreatePenaltyCommandHandler>();
+        services.AddScoped<ICommandHandler<ApprovePenaltyCommandRequest, bool>, ApprovePenaltyCommandHandler>();
+        services.AddScoped<ICommandHandler<RejectPenaltyCommandRequest, bool>, RejectPenaltyCommandHandler>();
+        services.AddScoped<ICommandHandler<ReopenPenaltyCommandRequest, bool>, ReopenPenaltyCommandHandler>();
+        services.AddScoped<IQueryHandler<GetPenaltiesQueryRequest, List<GetPenaltiesQueryResponse>>, GetPenaltiesQueryHandler>();
+        services.AddScoped<IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>, GetPenaltyDetailQueryHandler>();
+
+        return services;
+    }
+}

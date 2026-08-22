@@ -41,9 +41,5 @@ public class PenaltyConfiguration : IEntityTypeConfiguration<Penalty>
             .WithOne(h => h.Penalty)
             .HasForeignKey(h => h.PenaltyId)
             .OnDelete(DeleteBehavior.Cascade);
-
-        builder.Metadata
-            .FindNavigation(nameof(Penalty.ApprovalHistories))!
-            .SetPropertyAccessMode(PropertyAccessMode.Field);
     }
 }

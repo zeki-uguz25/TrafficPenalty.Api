@@ -2,6 +2,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TrafficPenalty.Application\TrafficPenalty.Application.csproj" />
+    <ProjectReference Include="..\TrafficPenalty.Persistence\TrafficPenalty.Persistence.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
   </ItemGroup>
 
   <PropertyGroup>

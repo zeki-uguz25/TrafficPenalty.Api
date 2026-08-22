@@ -27,9 +27,5 @@ public class RoleConfiguration : IEntityTypeConfiguration<Role>
             .WithOne(p => p.Role)
             .HasForeignKey(p => p.RoleId)
             .OnDelete(DeleteBehavior.Cascade);
-
-        builder.Metadata
-            .FindNavigation(nameof(Role.RolePermissions))!
-            .SetPropertyAccessMode(PropertyAccessMode.Field);
     }
 }
