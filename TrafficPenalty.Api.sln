@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficPenalty.Infrastructu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrafficPenalty.Persistence", "src\TrafficPenalty.Persistence\TrafficPenalty.Persistence.csproj", "{4A8AADFA-A6B1-4048-BFDA-7EA4F8D67246}"
 EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "TrafficPenalty.Deploy.Datas", "src\TrafficPenalty.Deploy.Datas\TrafficPenalty.Deploy.Datas.shproj", "{A2F6D3F0-4B7F-4E2F-9A2C-1F9D0B6C8E11}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -95,8 +97,13 @@ Global
 		{1DDE6AAD-1F5A-431A-AD69-FCDFE2ED8F22} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{0B160B53-F063-46D0-BEAE-0C614D92F250} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{4A8AADFA-A6B1-4048-BFDA-7EA4F8D67246} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{A2F6D3F0-4B7F-4E2F-9A2C-1F9D0B6C8E11} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {927AE971-8F8C-48E1-A845-7CC56F8161C2}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		src\TrafficPenalty.Deploy.Datas\TrafficPenalty.Deploy.Datas.projitems*{10e4dc87-e1cc-47a3-a7aa-6975978635a0}*SharedItemsImports = 5
+		src\TrafficPenalty.Deploy.Datas\TrafficPenalty.Deploy.Datas.projitems*{a2f6d3f0-4b7f-4e2f-9a2c-1f9d0b6c8e11}*SharedItemsImports = 13
 	EndGlobalSection
 EndGlobal

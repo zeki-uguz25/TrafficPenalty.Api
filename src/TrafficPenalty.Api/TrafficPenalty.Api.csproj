@@ -12,11 +12,7 @@
     <ProjectReference Include="..\TrafficPenalty.Persistence\TrafficPenalty.Persistence.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Update="SeedData\*.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
+  <Import Project="..\TrafficPenalty.Deploy.Datas\TrafficPenalty.Deploy.Datas.projitems" Label="Shared" />
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.9" />

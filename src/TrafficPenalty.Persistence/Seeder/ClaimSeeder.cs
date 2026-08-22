@@ -7,10 +7,10 @@ using TrafficPenalty.Persistence.Identity;
 namespace TrafficPenalty.Persistence.Seeder;
 
 /// <summary>
-/// SeedData/roles.json ve users.json dosyalarından rol/izin/kullanıcı verisini okuyup
-/// veritabanıyla senkronize eder (SalifyPMS'teki ClaimSeeder ile aynı sorumluluk ve isim:
-/// roller+izinler ve başlangıç kullanıcıları tek bir seeder'da birleşik).
-/// İş verisi (Araç/Ceza) burada seed edilmez; bunlar gerçek kullanım sırasında Admin
+/// TrafficPenalty.Deploy.Datas paylaşılan projesindeki roles.json ve users.json dosyalarından
+/// rol/izin/kullanıcı verisini okuyup veritabanıyla senkronize eder (SalifyPMS'teki ClaimSeeder
+/// ile aynı sorumluluk ve isim: roller+izinler ve başlangıç kullanıcıları tek bir seeder'da
+/// birleşik). İş verisi (Araç/Ceza) burada seed edilmez; bunlar gerçek kullanım sırasında Admin
 /// tarafından oluşturulur.
 /// </summary>
 public class ClaimSeeder
@@ -32,7 +32,7 @@ public class ClaimSeeder
 
     private async Task SeedRolesAsync()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "SeedData", "roles.json");
+        var path = Path.Combine(AppContext.BaseDirectory, "roles.json");
         if (!File.Exists(path))
             return;
 
@@ -87,7 +87,7 @@ public class ClaimSeeder
 
     private async Task SeedUsersAsync()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "SeedData", "users.json");
+        var path = Path.Combine(AppContext.BaseDirectory, "users.json");
         if (!File.Exists(path))
             return;
 
