@@ -1,0 +1,54 @@
+@model List<TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltiesQueryResponse>
+@using TrafficPenalty.Application.Handlers.Penalties.Permissions
+@using TrafficPenalty.Domain.Enums
+@{
+    ViewData["Title"] = "Cezalar";
+
+    string BadgeClass(PenaltyStatus status) => status switch
+    {
+        PenaltyStatus.Yeni => "badge badge-yeni",
+        PenaltyStatus.YoneticiOnayinda => "badge badge-onayda",
+        PenaltyStatus.FinansOnayinda => "badge badge-onayda",
+        PenaltyStatus.Tamamlandi => "badge badge-tamamlandi",
+        PenaltyStatus.Reddedildi => "badge badge-reddedildi",
+        _ => "badge"
+    };
+}
+
+<div class="page-header">
+    <h2>Cezalar</h2>
+    @if (User.HasClaim("permission", PenaltyPermissions.Create))
+    {
+        <a asp-action="Create" class="btn btn-primary">Yeni Ceza</a>
+    }
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Plaka</th>
+            <th>Tutar</th>
+            <th>Ceza Tarihi</th>
+            <th>Durum</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var penalty in Model)
+        {
+            <tr>
+                <td>@penalty.VehiclePlateNumber</td>
+                <td>@penalty.Amount.ToString("N2") ₺</td>
+                <td>@penalty.PenaltyDate.ToString("dd.MM.yyyy")</td>
+                <td><span class="@BadgeClass(penalty.Status)">@penalty.Status</span></td>
+                <td><a asp-action="Details" asp-route-id="@penalty.Id">Detay</a></td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="5">Henüz kayıtlı ceza yok.</td>
+            </tr>
+        }
+    </tbody>
+</table>

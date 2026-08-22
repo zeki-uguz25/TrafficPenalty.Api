@@ -1,0 +1,40 @@
+[
+  {
+    "Code": "Admin",
+    "Name": "Admin",
+    "Permissions": [
+      "Vehicles.GetList",
+      "Vehicles.GetDetail",
+      "Vehicles.Create",
+      "Vehicles.Update",
+      "Penalties.GetList",
+      "Penalties.GetDetail",
+      "Penalties.Create",
+      "Penalties.Approve.Yonetici",
+      "Penalties.Reject.Yonetici",
+      "Penalties.Approve.Finans",
+      "Penalties.Reject.Finans",
+      "Penalties.Reopen"
+    ]
+  },
+  {
+    "Code": "Yonetici",
+    "Name": "Yönetici",
+    "Permissions": [
+      "Penalties.GetList",
+      "Penalties.GetDetail",
+      "Penalties.Approve.Yonetici",
+      "Penalties.Reject.Yonetici"
+    ]
+  },
+  {
+    "Code": "Finans",
+    "Name": "Finans",
+    "Permissions": [
+      "Penalties.GetList",
+      "Penalties.GetDetail",
+      "Penalties.Approve.Finans",
+      "Penalties.Reject.Finans"
+    ]
+  }
+]

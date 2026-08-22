@@ -5,6 +5,7 @@ using TrafficPenalty.Api.Middleware;
 using TrafficPenalty.Infrastructure.DependencyInjection;
 using TrafficPenalty.Persistence;
 using TrafficPenalty.Persistence.Identity;
+using TrafficPenalty.Persistence.Seeder;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -39,8 +40,15 @@ builder.Services.AddAuthorization();
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddInfrastructureServices();
+builder.Services.AddSeeders();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var seederStarter = scope.ServiceProvider.GetRequiredService<ISeederStarter>();
+    await seederStarter.StartAsync();
+}
 
 // Configure the HTTP request pipeline.
 app.UseMiddleware<GlobalExceptionMiddleware>();

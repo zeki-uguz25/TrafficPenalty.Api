@@ -1,0 +1,23 @@
+[
+  {
+    "Email": "admin@trafficpenalty.local",
+    "FirstName": "Admin",
+    "LastName": "Kullanıcı",
+    "Password": "Password1!",
+    "RoleCode": "Admin"
+  },
+  {
+    "Email": "yonetici@trafficpenalty.local",
+    "FirstName": "Yönetici",
+    "LastName": "Kullanıcı",
+    "Password": "Password1!",
+    "RoleCode": "Yonetici"
+  },
+  {
+    "Email": "finans@trafficpenalty.local",
+    "FirstName": "Finans",
+    "LastName": "Kullanıcı",
+    "Password": "Password1!",
+    "RoleCode": "Finans"
+  }
+]
