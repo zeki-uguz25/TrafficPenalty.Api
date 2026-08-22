@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>E-posta veya şifre hatalı.</value>
+  </data>
+  <data name="RejectReasonRequired" xml:space="preserve">
+    <value>Ret nedeni belirtilmelidir.</value>
+  </data>
+  <data name="ReopenReasonRequired" xml:space="preserve">
+    <value>Yeniden açma nedeni belirtilmelidir.</value>
+  </data>
+  <data name="PenaltyCannotBeApproved" xml:space="preserve">
+    <value>'{0}' durumundaki bir ceza onaylanamaz.</value>
+  </data>
+  <data name="PenaltyCannotBeRejected" xml:space="preserve">
+    <value>'{0}' durumundaki bir ceza reddedilemez.</value>
+  </data>
+  <data name="PenaltyCannotBeReopened" xml:space="preserve">
+    <value>'{0}' durumundaki bir ceza yeniden açılamaz.</value>
+  </data>
+  <data name="PlateNumberAlreadyExists" xml:space="preserve">
+    <value>Bu plaka numarasına sahip bir araç zaten kayıtlı.</value>
+  </data>
+  <data name="PlateNumberAlreadyExistsForAnotherVehicle" xml:space="preserve">
+    <value>Bu plaka numarasına sahip başka bir araç zaten kayıtlı.</value>
+  </data>
+  <data name="VehicleNotFound" xml:space="preserve">
+    <value>Araç bulunamadı.</value>
+  </data>
+  <data name="PenaltyNotFound" xml:space="preserve">
+    <value>Ceza kaydı bulunamadı.</value>
+  </data>
+  <data name="PenaltyDateCannotBeInFuture" xml:space="preserve">
+    <value>Ceza tarihi gelecekte bir tarih olamaz.</value>
+  </data>
+  <data name="UserNotAuthenticated" xml:space="preserve">
+    <value>Giriş yapmış bir kullanıcı bulunamadı.</value>
+  </data>
+  <data name="UnknownUser" xml:space="preserve">
+    <value>Bilinmeyen Kullanıcı</value>
+  </data>
+  <data name="UserCreationFailed" xml:space="preserve">
+    <value>'{0}' kullanıcısı oluşturulamadı: {1}</value>
+  </data>
+  <data name="HandlerNotFound" xml:space="preserve">
+    <value>'{0}' isteği için bir handler bulunamadı.</value>
+  </data>
+
+  <!-- Genel / Layout -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>Trafik Cezası Yönetim Modülü</value>
+  </data>
+  <data name="NavVehicles" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="NavPenalties" xml:space="preserve">
+    <value>Cezalar</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Çıkış Yap</value>
+  </data>
+  <data name="WelcomeMessage" xml:space="preserve">
+    <value>Hoş geldiniz, {0}</value>
+  </data>
+  <data name="HomePageHint" xml:space="preserve">
+    <value>Sol menüden Araçlar veya Cezalar sayfasına geçebilirsiniz.</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="ErrorPageHeading" xml:space="preserve">
+    <value>Beklenmeyen bir hata oluştu</value>
+  </data>
+  <data name="ErrorPageMessage" xml:space="preserve">
+    <value>İşleminiz gerçekleştirilirken bir sorun oluştu. Lütfen tekrar deneyin veya sistem yöneticisiyle iletişime geçin.</value>
+  </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>Ana Sayfaya Dön</value>
+  </data>
+
+  <!-- Auth -->
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>E-posta</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Şifre</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Giriş Yap</value>
+  </data>
+
+  <!-- Ortak -->
+  <data name="SaveButton" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Vazgeç</value>
+  </data>
+  <data name="DetailLink" xml:space="preserve">
+    <value>Detay</value>
+  </data>
+  <data name="EditLink" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="BackToListButton" xml:space="preserve">
+    <value>Listeye Dön</value>
+  </data>
+
+  <!-- Vehicles -->
+  <data name="VehiclesPageTitle" xml:space="preserve">
+    <value>Araçlar</value>
+  </data>
+  <data name="CreateVehicleButton" xml:space="preserve">
+    <value>Yeni Araç</value>
+  </data>
+  <data name="CreateVehiclePageTitle" xml:space="preserve">
+    <value>Yeni Araç</value>
+  </data>
+  <data name="EditVehiclePageTitle" xml:space="preserve">
+    <value>Araç Düzenle</value>
+  </data>
+  <data name="VehicleDetailPageTitle" xml:space="preserve">
+    <value>Araç Detayı</value>
+  </data>
+  <data name="PlateNumberLabel" xml:space="preserve">
+    <value>Plaka</value>
+  </data>
+  <data name="VehicleTypeLabel" xml:space="preserve">
+    <value>Araç Tipi</value>
+  </data>
+  <data name="BrandLabel" xml:space="preserve">
+    <value>Marka</value>
+  </data>
+  <data name="ModelLabel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="CreatedAtLabel" xml:space="preserve">
+    <value>Oluşturulma Tarihi</value>
+  </data>
+  <data name="UpdatedAtLabel" xml:space="preserve">
+    <value>Son Güncelleme</value>
+  </data>
+  <data name="NoVehiclesMessage" xml:space="preserve">
+    <value>Henüz kayıtlı araç yok.</value>
+  </data>
+
+  <!-- Penalties -->
+  <data name="PenaltiesPageTitle" xml:space="preserve">
+    <value>Cezalar</value>
+  </data>
+  <data name="CreatePenaltyButton" xml:space="preserve">
+    <value>Yeni Ceza</value>
+  </data>
+  <data name="CreatePenaltyPageTitle" xml:space="preserve">
+    <value>Yeni Ceza</value>
+  </data>
+  <data name="PenaltyDetailPageTitle" xml:space="preserve">
+    <value>Ceza Detayı</value>
+  </data>
+  <data name="AmountLabel" xml:space="preserve">
+    <value>Tutar</value>
+  </data>
+  <data name="PenaltyDateLabel" xml:space="preserve">
+    <value>Ceza Tarihi</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="NoPenaltiesMessage" xml:space="preserve">
+    <value>Henüz kayıtlı ceza yok.</value>
+  </data>
+  <data name="NoVehiclesForPenaltyMessage" xml:space="preserve">
+    <value>Ceza oluşturabilmek için önce en az bir araç eklemelisiniz.</value>
+  </data>
+  <data name="AddVehicleButton" xml:space="preserve">
+    <value>Araç Ekle</value>
+  </data>
+  <data name="VehicleLabel" xml:space="preserve">
+    <value>Araç</value>
+  </data>
+  <data name="SelectVehiclePlaceholder" xml:space="preserve">
+    <value>-- Araç Seçin --</value>
+  </data>
+  <data name="AmountForPenaltyLabel" xml:space="preserve">
+    <value>Ceza Tutarı</value>
+  </data>
+  <data name="LocationLabel" xml:space="preserve">
+    <value>Konum</value>
+  </data>
+  <data name="DescriptionLabel" xml:space="preserve">
+    <value>Açıklama / Ceza Nedeni</value>
+  </data>
+  <data name="VehiclePlateLabel" xml:space="preserve">
+    <value>Araç Plaka</value>
+  </data>
+  <data name="DescriptionOnlyLabel" xml:space="preserve">
+    <value>Açıklama</value>
+  </data>
+  <data name="ApproveDescriptionOptionalLabel" xml:space="preserve">
+    <value>Açıklama (opsiyonel)</value>
+  </data>
+  <data name="ApproveButton" xml:space="preserve">
+    <value>Onayla</value>
+  </data>
+  <data name="RejectReasonLabel" xml:space="preserve">
+    <value>Ret Nedeni</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>Reddet</value>
+  </data>
+  <data name="ReopenReasonLabel" xml:space="preserve">
+    <value>Yeniden Açma Nedeni</value>
+  </data>
+  <data name="ReopenButton" xml:space="preserve">
+    <value>Yeniden Aç</value>
+  </data>
+  <data name="ApprovalHistoryTitle" xml:space="preserve">
+    <value>Onay Geçmişi</value>
+  </data>
+  <data name="DateLabel" xml:space="preserve">
+    <value>Tarih</value>
+  </data>
+  <data name="ActionLabel" xml:space="preserve">
+    <value>İşlem</value>
+  </data>
+  <data name="PreviousStatusLabel" xml:space="preserve">
+    <value>Önceki Durum</value>
+  </data>
+  <data name="NewStatusLabel" xml:space="preserve">
+    <value>Yeni Durum</value>
+  </data>
+  <data name="NoApprovalHistoryMessage" xml:space="preserve">
+    <value>Henüz bir işlem yapılmadı.</value>
+  </data>
+</root>

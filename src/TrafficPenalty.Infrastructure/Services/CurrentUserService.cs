@@ -1,13 +1,13 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Common;
+using TrafficPenalty.Application.Resources;
 
 namespace TrafficPenalty.Infrastructure.Services;
 
 public class CurrentUserService : ICurrentUserService
 {
-    private const string PermissionClaimType = "permission";
-
     private readonly IHttpContextAccessor _httpContextAccessor;
 
     public CurrentUserService(IHttpContextAccessor httpContextAccessor)
@@ -19,20 +19,21 @@ public class CurrentUserService : ICurrentUserService
     {
         var user = _httpContextAccessor.HttpContext?.User;
 
-        if (user?.Identity?.IsAuthenticated != true)
-            throw new UnauthorizedAccessException("Giriş yapmış bir kullanıcı bulunamadı.");
+        (user?.Identity?.IsAuthenticated != true)
+            .IfTrueThrow(new UnauthorizedAccessException(ApplicationResources.UserNotAuthenticated));
 
-        var userId = user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var userId = user!.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-        return string.IsNullOrWhiteSpace(userId)
-            ? throw new UnauthorizedAccessException("Giriş yapmış bir kullanıcı bulunamadı.")
-            : userId;
+        string.IsNullOrWhiteSpace(userId)
+            .IfTrueThrow(new UnauthorizedAccessException(ApplicationResources.UserNotAuthenticated));
+
+        return userId!;
     }
 
     public string GetFullName()
     {
         var user = _httpContextAccessor.HttpContext?.User;
-        return user?.FindFirst(ClaimTypes.Name)?.Value ?? "Bilinmeyen Kullanıcı";
+        return user?.FindFirst(ClaimTypes.Name)?.Value ?? ApplicationResources.UnknownUser;
     }
 
     public bool HasPermission(string permissionCode)
@@ -44,6 +45,6 @@ public class CurrentUserService : ICurrentUserService
         if (user?.Identity?.IsAuthenticated != true)
             return false;
 
-        return user.Claims.Any(c => c.Type == PermissionClaimType && c.Value == permissionCode);
+        return user.Claims.Any(c => c.Type == PermissionClaimTypes.Permission && c.Value == permissionCode);
     }
 }

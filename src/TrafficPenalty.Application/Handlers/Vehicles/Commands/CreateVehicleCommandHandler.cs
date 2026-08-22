@@ -1,7 +1,9 @@
 using FluentValidation;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Common;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Entities;
 using TrafficPenalty.Domain.Enums;
 
@@ -44,8 +46,7 @@ public class CreateVehicleCommandHandler : ICommandHandler<CreateVehicleCommandR
         var normalizedPlateNumber = request.PlateNumber.Trim().ToUpperInvariant();
 
         var plateExists = await _vehicleRepository.PlateNumberExistsAsync(normalizedPlateNumber, null, cancellationToken);
-        if (plateExists)
-            throw new ValidationException("Bu plaka numarasına sahip bir araç zaten kayıtlı.");
+        plateExists.IfTrueThrow(new ValidationException(ApplicationResources.PlateNumberAlreadyExists));
 
         var vehicle = new Vehicle
         {

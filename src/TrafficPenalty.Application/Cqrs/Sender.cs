@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using TrafficPenalty.Application.Resources;
 
 namespace TrafficPenalty.Application.Cqrs;
 
@@ -29,7 +30,7 @@ public class Sender : ISender
     private Task<TResponse> Invoke<TResponse>(Type handlerType, object request, CancellationToken cancellationToken)
     {
         var handler = _serviceProvider.GetService(handlerType)
-            ?? throw new InvalidOperationException($"'{request.GetType().Name}' isteği için bir handler bulunamadı.");
+            ?? throw new InvalidOperationException(string.Format(ApplicationResources.HandlerNotFound, request.GetType().Name));
 
         var method = handlerType.GetMethod(nameof(ICommandHandler<ICommand<TResponse>, TResponse>.HandleAsync))!;
         return (Task<TResponse>)method.Invoke(handler, [request, cancellationToken])!;

@@ -1,19 +1,27 @@
 @model TrafficPenalty.Application.Handlers.Penalties.Commands.CreatePenaltyCommandRequest
 @using TrafficPenalty.Application.Handlers.Vehicles.Queries
+@using TrafficPenalty.Application.Resources
 @{
-    ViewData["Title"] = "Yeni Ceza";
+    ViewData["Title"] = ApplicationResources.CreatePenaltyPageTitle;
     var vehicles = (List<GetVehiclesQueryResponse>)ViewBag.Vehicles;
 }
 
-<h2>Yeni Ceza</h2>
+<h2>@ApplicationResources.CreatePenaltyPageTitle</h2>
 
 <div asp-validation-summary="All" class="text-danger"></div>
 
+@if (vehicles.Count == 0)
+{
+    <p class="text-danger">@ApplicationResources.NoVehiclesForPenaltyMessage</p>
+    <a asp-controller="Vehicles" asp-action="Create" class="btn btn-primary">@ApplicationResources.AddVehicleButton</a>
+}
+else
+{
 <form asp-action="Create" method="post">
     <div class="mb-3">
-        <label asp-for="VehicleId" class="form-label">Araç</label>
+        <label asp-for="VehicleId" class="form-label">@ApplicationResources.VehicleLabel</label>
         <select asp-for="VehicleId" class="form-control">
-            <option value="">-- Araç Seçin --</option>
+            <option value="">@ApplicationResources.SelectVehiclePlaceholder</option>
             @foreach (var vehicle in vehicles)
             {
                 <option value="@vehicle.Id">@vehicle.PlateNumber (@vehicle.Brand @vehicle.Model)</option>
@@ -22,25 +30,26 @@
         <span asp-validation-for="VehicleId" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label asp-for="Amount" class="form-label">Ceza Tutarı</label>
+        <label asp-for="Amount" class="form-label">@ApplicationResources.AmountForPenaltyLabel</label>
         <input asp-for="Amount" class="form-control" type="number" step="0.01" />
         <span asp-validation-for="Amount" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label asp-for="PenaltyDate" class="form-label">Ceza Tarihi</label>
+        <label asp-for="PenaltyDate" class="form-label">@ApplicationResources.PenaltyDateLabel</label>
         <input asp-for="PenaltyDate" class="form-control" type="date" />
         <span asp-validation-for="PenaltyDate" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label asp-for="Location" class="form-label">Konum</label>
+        <label asp-for="Location" class="form-label">@ApplicationResources.LocationLabel</label>
         <input asp-for="Location" class="form-control" />
         <span asp-validation-for="Location" class="text-danger"></span>
     </div>
     <div class="mb-3">
-        <label asp-for="Description" class="form-label">Açıklama / Ceza Nedeni</label>
+        <label asp-for="Description" class="form-label">@ApplicationResources.DescriptionLabel</label>
         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
-    <button type="submit" class="btn btn-primary">Kaydet</button>
-    <a asp-action="Index" class="btn btn-link">Vazgeç</a>
+    <button type="submit" class="btn btn-primary">@ApplicationResources.SaveButton</button>
+    <a asp-action="Index" class="btn btn-link">@ApplicationResources.CancelButton</a>
 </form>
+}

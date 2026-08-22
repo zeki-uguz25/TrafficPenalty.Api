@@ -2,6 +2,7 @@ using FluentValidation;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Resources;
 
 namespace TrafficPenalty.Application.Handlers.Penalties.Commands;
 
@@ -41,7 +42,7 @@ public class RejectPenaltyCommandHandler : ICommandHandler<RejectPenaltyCommandR
         await new RejectPenaltyCommandRequestValidator().ValidateAndThrowAsync(request, cancellationToken);
 
         var penalty = await _penaltyRepository.GetByIdAsync(request.PenaltyId, cancellationToken)
-            ?? throw new KeyNotFoundException("Ceza kaydı bulunamadı.");
+            ?? throw new KeyNotFoundException(ApplicationResources.PenaltyNotFound);
 
         var userId = _currentUserService.GetUserId();
         var history = PenaltyStatusTransitionHelper.Reject(penalty, userId, request.Reason);

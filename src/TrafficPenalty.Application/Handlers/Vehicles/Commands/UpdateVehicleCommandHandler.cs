@@ -1,7 +1,9 @@
 using FluentValidation;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Common;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Enums;
 
 namespace TrafficPenalty.Application.Handlers.Vehicles.Commands;
@@ -43,13 +45,12 @@ public class UpdateVehicleCommandHandler : ICommandHandler<UpdateVehicleCommandR
         await new UpdateVehicleCommandRequestValidator().ValidateAndThrowAsync(request, cancellationToken);
 
         var vehicle = await _vehicleRepository.GetByIdAsync(request.Id, cancellationToken)
-            ?? throw new KeyNotFoundException("Araç bulunamadı.");
+            ?? throw new KeyNotFoundException(ApplicationResources.VehicleNotFound);
 
         var normalizedPlateNumber = request.PlateNumber.Trim().ToUpperInvariant();
 
         var plateExists = await _vehicleRepository.PlateNumberExistsAsync(normalizedPlateNumber, request.Id, cancellationToken);
-        if (plateExists)
-            throw new ValidationException("Bu plaka numarasına sahip başka bir araç zaten kayıtlı.");
+        plateExists.IfTrueThrow(new ValidationException(ApplicationResources.PlateNumberAlreadyExistsForAnotherVehicle));
 
         vehicle.PlateNumber = normalizedPlateNumber;
         vehicle.VehicleType = request.VehicleType;

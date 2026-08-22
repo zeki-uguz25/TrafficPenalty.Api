@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Entities;
 using TrafficPenalty.Persistence.Identity;
 
@@ -119,7 +120,7 @@ public class ClaimSeeder
                 if (!result.Succeeded)
                 {
                     var errors = string.Join(", ", result.Errors.Select(e => e.Description));
-                    throw new InvalidOperationException($"'{item.Email}' kullanıcısı oluşturulamadı: {errors}");
+                    throw new InvalidOperationException(string.Format(ApplicationResources.UserCreationFailed, item.Email, errors));
                 }
             }
 

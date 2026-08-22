@@ -2,14 +2,14 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Common;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Persistence.Identity;
 
 namespace TrafficPenalty.Infrastructure.Services;
 
 public class SignInService : ISignInService
 {
-    private const string PermissionClaimType = "permission";
-
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
     private readonly IUserRoleRepository _userRoleRepository;
@@ -28,11 +28,11 @@ public class SignInService : ISignInService
     {
         var user = await _userManager.FindByEmailAsync(email);
         if (user is null)
-            return new PasswordSignInResult { Succeeded = false, ErrorMessage = "E-posta veya şifre hatalı." };
+            return new PasswordSignInResult { Succeeded = false, ErrorMessage = ApplicationResources.InvalidCredentials };
 
         var passwordValid = await _userManager.CheckPasswordAsync(user, password);
         if (!passwordValid)
-            return new PasswordSignInResult { Succeeded = false, ErrorMessage = "E-posta veya şifre hatalı." };
+            return new PasswordSignInResult { Succeeded = false, ErrorMessage = ApplicationResources.InvalidCredentials };
 
         var permissionCodes = await _userRoleRepository.GetPermissionCodesAsync(user.Id, CancellationToken.None);
 
@@ -42,7 +42,7 @@ public class SignInService : ISignInService
             new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}".Trim()),
             new(ClaimTypes.Email, user.Email ?? string.Empty)
         };
-        claims.AddRange(permissionCodes.Select(code => new Claim(PermissionClaimType, code)));
+        claims.AddRange(permissionCodes.Select(code => new Claim(PermissionClaimTypes.Permission, code)));
 
         await _signInManager.SignInWithClaimsAsync(user, isPersistent: false, additionalClaims: claims);
 

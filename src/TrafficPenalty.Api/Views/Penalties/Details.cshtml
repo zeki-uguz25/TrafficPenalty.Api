@@ -1,8 +1,11 @@
 @model TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltyDetailQueryResponse
+@using TrafficPenalty.Api.Common
+@using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Penalties.Permissions
+@using TrafficPenalty.Application.Resources
 @using TrafficPenalty.Domain.Enums
 @{
-    ViewData["Title"] = "Ceza Detayı";
+    ViewData["Title"] = ApplicationResources.PenaltyDetailPageTitle;
 
     string BadgeClass(PenaltyStatus status) => status switch
     {
@@ -14,42 +17,42 @@
         _ => "badge"
     };
 
-    var canApproveYonetici = Model.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim("permission", PenaltyPermissions.ApproveYonetici);
-    var canRejectYonetici = Model.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim("permission", PenaltyPermissions.RejectYonetici);
-    var canApproveFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim("permission", PenaltyPermissions.ApproveFinans);
-    var canRejectFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim("permission", PenaltyPermissions.RejectFinans);
-    var canReopen = (Model.Status == PenaltyStatus.Reddedildi || Model.Status == PenaltyStatus.Tamamlandi) && User.HasClaim("permission", PenaltyPermissions.Reopen);
+    var canApproveYonetici = Model.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.ApproveYonetici);
+    var canRejectYonetici = Model.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.RejectYonetici);
+    var canApproveFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.ApproveFinans);
+    var canRejectFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.RejectFinans);
+    var canReopen = (Model.Status == PenaltyStatus.Reddedildi || Model.Status == PenaltyStatus.Tamamlandi) && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Reopen);
 }
 
-@if (TempData["ErrorMessage"] is string errorMessage)
+@if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
 {
     <div class="text-danger mb-3">@errorMessage</div>
 }
 
 <div class="page-header">
-    <h2>Ceza Detayı <span class="@BadgeClass(Model.Status)">@Model.Status</span></h2>
+    <h2>@ApplicationResources.PenaltyDetailPageTitle <span class="@BadgeClass(Model.Status)">@Model.Status</span></h2>
 </div>
 
 <dl>
-    <dt>Araç Plaka</dt>
+    <dt>@ApplicationResources.VehiclePlateLabel</dt>
     <dd>@Model.VehiclePlateNumber</dd>
 
-    <dt>Tutar</dt>
+    <dt>@ApplicationResources.AmountLabel</dt>
     <dd>@Model.Amount.ToString("N2") ₺</dd>
 
-    <dt>Ceza Tarihi</dt>
+    <dt>@ApplicationResources.PenaltyDateLabel</dt>
     <dd>@Model.PenaltyDate.ToString("dd.MM.yyyy")</dd>
 
     @if (!string.IsNullOrWhiteSpace(Model.Location))
     {
-        <dt>Konum</dt>
+        <dt>@ApplicationResources.LocationLabel</dt>
         <dd>@Model.Location</dd>
     }
 
-    <dt>Açıklama</dt>
+    <dt>@ApplicationResources.DescriptionOnlyLabel</dt>
     <dd>@Model.Description</dd>
 
-    <dt>Oluşturulma Tarihi</dt>
+    <dt>@ApplicationResources.CreatedAtLabel</dt>
     <dd>@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
 </dl>
 
@@ -58,10 +61,10 @@
     <form asp-action="Approve" method="post" class="mb-3">
         <input type="hidden" name="PenaltyId" value="@Model.Id" />
         <div class="mb-3">
-            <label class="form-label">Açıklama (opsiyonel)</label>
+            <label class="form-label">@ApplicationResources.ApproveDescriptionOptionalLabel</label>
             <input name="Description" class="form-control" />
         </div>
-        <button type="submit" class="btn btn-primary">Onayla</button>
+        <button type="submit" class="btn btn-primary">@ApplicationResources.ApproveButton</button>
     </form>
 }
 
@@ -70,10 +73,10 @@
     <form asp-action="Reject" method="post" class="mb-3">
         <input type="hidden" name="PenaltyId" value="@Model.Id" />
         <div class="mb-3">
-            <label class="form-label">Ret Nedeni</label>
+            <label class="form-label">@ApplicationResources.RejectReasonLabel</label>
             <input name="Reason" class="form-control" required />
         </div>
-        <button type="submit" class="btn btn-primary">Reddet</button>
+        <button type="submit" class="btn btn-primary">@ApplicationResources.RejectButton</button>
     </form>
 }
 
@@ -82,22 +85,22 @@
     <form asp-action="Reopen" method="post" class="mb-3">
         <input type="hidden" name="PenaltyId" value="@Model.Id" />
         <div class="mb-3">
-            <label class="form-label">Yeniden Açma Nedeni</label>
+            <label class="form-label">@ApplicationResources.ReopenReasonLabel</label>
             <input name="Reason" class="form-control" required />
         </div>
-        <button type="submit" class="btn btn-primary">Yeniden Aç</button>
+        <button type="submit" class="btn btn-primary">@ApplicationResources.ReopenButton</button>
     </form>
 }
 
-<h3>Onay Geçmişi</h3>
+<h3>@ApplicationResources.ApprovalHistoryTitle</h3>
 <table>
     <thead>
         <tr>
-            <th>Tarih</th>
-            <th>İşlem</th>
-            <th>Önceki Durum</th>
-            <th>Yeni Durum</th>
-            <th>Açıklama</th>
+            <th>@ApplicationResources.DateLabel</th>
+            <th>@ApplicationResources.ActionLabel</th>
+            <th>@ApplicationResources.PreviousStatusLabel</th>
+            <th>@ApplicationResources.NewStatusLabel</th>
+            <th>@ApplicationResources.DescriptionOnlyLabel</th>
         </tr>
     </thead>
     <tbody>
@@ -114,10 +117,10 @@
         @if (Model.ApprovalHistories.Count == 0)
         {
             <tr>
-                <td colspan="5">Henüz bir işlem yapılmadı.</td>
+                <td colspan="5">@ApplicationResources.NoApprovalHistoryMessage</td>
             </tr>
         }
     </tbody>
 </table>
 
-<a asp-action="Index" class="btn btn-link">Listeye Dön</a>
+<a asp-action="Index" class="btn btn-link">@ApplicationResources.BackToListButton</a>

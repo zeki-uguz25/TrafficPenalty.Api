@@ -1,6 +1,7 @@
+@using TrafficPenalty.Application.Resources
 @{
-    ViewData["Title"] = "Ana Sayfa";
+    ViewData["Title"] = ApplicationResources.AppTitle;
 }
 
-<h2>Hoş geldiniz, @User.Identity?.Name</h2>
-<p>Sol menüden Araçlar veya Cezalar sayfasına geçebilirsiniz.</p>
+<h2>@string.Format(ApplicationResources.WelcomeMessage, User.Identity?.Name)</h2>
+<p>@ApplicationResources.HomePageHint</p>

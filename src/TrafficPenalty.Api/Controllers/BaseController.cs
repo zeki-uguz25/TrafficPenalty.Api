@@ -1,18 +1,17 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using TrafficPenalty.Api.Common;
 using TrafficPenalty.Application.Cqrs;
 
 namespace TrafficPenalty.Api.Controllers;
 
 /// <summary>
 /// Command gönderip ValidationException oluşursa formu (kullanıcının girdiği verilerle) hata
-/// mesajıyla birlikte tekrar gösteren ortak akışı toplar. Beklenmeyen hatalar buraya değil,
-/// GlobalExceptionMiddleware'e bırakılır.
+/// mesajıyla birlikte tekrar gösteren, KeyNotFoundException oluşursa 404 dönen ortak akışı
+/// toplar. Beklenmeyen hatalar buraya değil, GlobalExceptionMiddleware'e bırakılır.
 /// </summary>
 public abstract class BaseController : Controller
 {
-    private const string ErrorMessageKey = "ErrorMessage";
-
     /// <summary>
     /// Başarısız olunca aynı sayfayı (View ile) formu koruyarak tekrar gösterir.
     /// </summary>
@@ -32,6 +31,10 @@ public abstract class BaseController : Controller
         {
             ModelState.AddModelError(string.Empty, ex.Message);
             return onValidationError();
+        }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
         }
     }
 
@@ -56,6 +59,10 @@ public abstract class BaseController : Controller
             ModelState.AddModelError(string.Empty, ex.Message);
             return await onValidationError();
         }
+        catch (KeyNotFoundException)
+        {
+            return NotFound();
+        }
     }
 
     /// <summary>
@@ -74,7 +81,11 @@ public abstract class BaseController : Controller
         }
         catch (ValidationException ex)
         {
-            TempData[ErrorMessageKey] = ex.Message;
+            TempData[TempDataKeys.ErrorMessage] = ex.Message;
+        }
+        catch (KeyNotFoundException ex)
+        {
+            TempData[TempDataKeys.ErrorMessage] = ex.Message;
         }
 
         return onResult();

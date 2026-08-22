@@ -2,6 +2,7 @@ using FluentValidation;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Entities;
 using TrafficPenalty.Domain.Enums;
 
@@ -13,7 +14,9 @@ public class CreatePenaltyCommandRequestValidator : AbstractValidator<CreatePena
     {
         RuleFor(x => x.VehicleId).GreaterThan(0);
         RuleFor(x => x.Amount).GreaterThan(0);
-        RuleFor(x => x.PenaltyDate).NotEmpty();
+        RuleFor(x => x.PenaltyDate)
+            .NotEqual(default(DateTime))
+            .LessThanOrEqualTo(DateTime.UtcNow).WithMessage(ApplicationResources.PenaltyDateCannotBeInFuture);
         RuleFor(x => x.Description).NotEmpty().MaximumLength(1000);
         RuleFor(x => x.Location).MaximumLength(300);
     }
@@ -52,7 +55,7 @@ public class CreatePenaltyCommandHandler : ICommandHandler<CreatePenaltyCommandR
         await new CreatePenaltyCommandRequestValidator().ValidateAndThrowAsync(request, cancellationToken);
 
         var vehicle = await _vehicleRepository.GetByIdAsync(request.VehicleId, cancellationToken)
-            ?? throw new KeyNotFoundException("Araç bulunamadı.");
+            ?? throw new KeyNotFoundException(ApplicationResources.VehicleNotFound);
 
         var userId = _currentUserService.GetUserId();
 

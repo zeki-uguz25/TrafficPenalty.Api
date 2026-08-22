@@ -1,6 +1,7 @@
 using FluentValidation;
 using TrafficPenalty.Application.Abstractions.Services;
 using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Resources;
 
 namespace TrafficPenalty.Application.Handlers.Auths.Commands;
 
@@ -35,7 +36,7 @@ public class LoginCommandHandler : ICommandHandler<LoginCommandRequest, bool>
         var result = await _signInService.PasswordSignInAsync(request.Email, request.Password);
 
         if (!result.Succeeded)
-            throw new ValidationException(result.ErrorMessage ?? "E-posta veya şifre hatalı.");
+            throw new ValidationException(result.ErrorMessage ?? ApplicationResources.InvalidCredentials);
 
         return true;
     }

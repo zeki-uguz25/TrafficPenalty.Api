@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidCredentials" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="RejectReasonRequired" xml:space="preserve">
+    <value>Rejection reason must be specified.</value>
+  </data>
+  <data name="ReopenReasonRequired" xml:space="preserve">
+    <value>Reopen reason must be specified.</value>
+  </data>
+  <data name="PenaltyCannotBeApproved" xml:space="preserve">
+    <value>A penalty in '{0}' status cannot be approved.</value>
+  </data>
+  <data name="PenaltyCannotBeRejected" xml:space="preserve">
+    <value>A penalty in '{0}' status cannot be rejected.</value>
+  </data>
+  <data name="PenaltyCannotBeReopened" xml:space="preserve">
+    <value>A penalty in '{0}' status cannot be reopened.</value>
+  </data>
+  <data name="PlateNumberAlreadyExists" xml:space="preserve">
+    <value>A vehicle with this plate number is already registered.</value>
+  </data>
+  <data name="PlateNumberAlreadyExistsForAnotherVehicle" xml:space="preserve">
+    <value>Another vehicle with this plate number is already registered.</value>
+  </data>
+  <data name="VehicleNotFound" xml:space="preserve">
+    <value>Vehicle not found.</value>
+  </data>
+  <data name="PenaltyNotFound" xml:space="preserve">
+    <value>Penalty record not found.</value>
+  </data>
+  <data name="PenaltyDateCannotBeInFuture" xml:space="preserve">
+    <value>Penalty date cannot be in the future.</value>
+  </data>
+  <data name="UserNotAuthenticated" xml:space="preserve">
+    <value>No authenticated user found.</value>
+  </data>
+  <data name="UnknownUser" xml:space="preserve">
+    <value>Unknown User</value>
+  </data>
+  <data name="UserCreationFailed" xml:space="preserve">
+    <value>Could not create user '{0}': {1}</value>
+  </data>
+  <data name="HandlerNotFound" xml:space="preserve">
+    <value>No handler found for request '{0}'.</value>
+  </data>
+
+  <!-- General / Layout -->
+  <data name="AppTitle" xml:space="preserve">
+    <value>Traffic Penalty Management Module</value>
+  </data>
+  <data name="NavVehicles" xml:space="preserve">
+    <value>Vehicles</value>
+  </data>
+  <data name="NavPenalties" xml:space="preserve">
+    <value>Penalties</value>
+  </data>
+  <data name="Logout" xml:space="preserve">
+    <value>Log Out</value>
+  </data>
+  <data name="WelcomeMessage" xml:space="preserve">
+    <value>Welcome, {0}</value>
+  </data>
+  <data name="HomePageHint" xml:space="preserve">
+    <value>You can navigate to the Vehicles or Penalties page from the menu.</value>
+  </data>
+  <data name="ErrorPageTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="ErrorPageHeading" xml:space="preserve">
+    <value>An unexpected error occurred</value>
+  </data>
+  <data name="ErrorPageMessage" xml:space="preserve">
+    <value>A problem occurred while processing your request. Please try again or contact the system administrator.</value>
+  </data>
+  <data name="BackToHome" xml:space="preserve">
+    <value>Back to Home</value>
+  </data>
+
+  <!-- Auth -->
+  <data name="LoginPageTitle" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+
+  <!-- Common -->
+  <data name="SaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DetailLink" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="EditLink" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="BackToListButton" xml:space="preserve">
+    <value>Back to List</value>
+  </data>
+
+  <!-- Vehicles -->
+  <data name="VehiclesPageTitle" xml:space="preserve">
+    <value>Vehicles</value>
+  </data>
+  <data name="CreateVehicleButton" xml:space="preserve">
+    <value>New Vehicle</value>
+  </data>
+  <data name="CreateVehiclePageTitle" xml:space="preserve">
+    <value>New Vehicle</value>
+  </data>
+  <data name="EditVehiclePageTitle" xml:space="preserve">
+    <value>Edit Vehicle</value>
+  </data>
+  <data name="VehicleDetailPageTitle" xml:space="preserve">
+    <value>Vehicle Details</value>
+  </data>
+  <data name="PlateNumberLabel" xml:space="preserve">
+    <value>Plate Number</value>
+  </data>
+  <data name="VehicleTypeLabel" xml:space="preserve">
+    <value>Vehicle Type</value>
+  </data>
+  <data name="BrandLabel" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="ModelLabel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="CreatedAtLabel" xml:space="preserve">
+    <value>Created At</value>
+  </data>
+  <data name="UpdatedAtLabel" xml:space="preserve">
+    <value>Last Updated</value>
+  </data>
+  <data name="NoVehiclesMessage" xml:space="preserve">
+    <value>No vehicles registered yet.</value>
+  </data>
+
+  <!-- Penalties -->
+  <data name="PenaltiesPageTitle" xml:space="preserve">
+    <value>Penalties</value>
+  </data>
+  <data name="CreatePenaltyButton" xml:space="preserve">
+    <value>New Penalty</value>
+  </data>
+  <data name="CreatePenaltyPageTitle" xml:space="preserve">
+    <value>New Penalty</value>
+  </data>
+  <data name="PenaltyDetailPageTitle" xml:space="preserve">
+    <value>Penalty Details</value>
+  </data>
+  <data name="AmountLabel" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="PenaltyDateLabel" xml:space="preserve">
+    <value>Penalty Date</value>
+  </data>
+  <data name="StatusLabel" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="NoPenaltiesMessage" xml:space="preserve">
+    <value>No penalties registered yet.</value>
+  </data>
+  <data name="NoVehiclesForPenaltyMessage" xml:space="preserve">
+    <value>You must add at least one vehicle before creating a penalty.</value>
+  </data>
+  <data name="AddVehicleButton" xml:space="preserve">
+    <value>Add Vehicle</value>
+  </data>
+  <data name="VehicleLabel" xml:space="preserve">
+    <value>Vehicle</value>
+  </data>
+  <data name="SelectVehiclePlaceholder" xml:space="preserve">
+    <value>-- Select Vehicle --</value>
+  </data>
+  <data name="AmountForPenaltyLabel" xml:space="preserve">
+    <value>Penalty Amount</value>
+  </data>
+  <data name="LocationLabel" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="DescriptionLabel" xml:space="preserve">
+    <value>Description / Reason</value>
+  </data>
+  <data name="VehiclePlateLabel" xml:space="preserve">
+    <value>Vehicle Plate</value>
+  </data>
+  <data name="DescriptionOnlyLabel" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="ApproveDescriptionOptionalLabel" xml:space="preserve">
+    <value>Description (optional)</value>
+  </data>
+  <data name="ApproveButton" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="RejectReasonLabel" xml:space="preserve">
+    <value>Rejection Reason</value>
+  </data>
+  <data name="RejectButton" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="ReopenReasonLabel" xml:space="preserve">
+    <value>Reopen Reason</value>
+  </data>
+  <data name="ReopenButton" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="ApprovalHistoryTitle" xml:space="preserve">
+    <value>Approval History</value>
+  </data>
+  <data name="DateLabel" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="ActionLabel" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="PreviousStatusLabel" xml:space="preserve">
+    <value>Previous Status</value>
+  </data>
+  <data name="NewStatusLabel" xml:space="preserve">
+    <value>New Status</value>
+  </data>
+  <data name="NoApprovalHistoryMessage" xml:space="preserve">
+    <value>No actions have been taken yet.</value>
+  </data>
+</root>

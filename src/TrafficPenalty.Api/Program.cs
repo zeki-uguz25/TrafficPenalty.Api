@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 using TrafficPenalty.Api.Middleware;
 using TrafficPenalty.Infrastructure.DependencyInjection;
 using TrafficPenalty.Persistence;
@@ -26,12 +28,14 @@ builder.Services
     .AddEntityFrameworkStores<AppDbContext>()
     .AddSignInManager();
 
+const string loginPath = "/Auths/Login";
+
 builder.Services
-    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
+    .AddAuthentication(IdentityConstants.ApplicationScheme)
+    .AddCookie(IdentityConstants.ApplicationScheme, options =>
     {
-        options.LoginPath = "/Auths/Login";
-        options.AccessDeniedPath = "/Auths/Login";
+        options.LoginPath = loginPath;
+        options.AccessDeniedPath = loginPath;
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
     });
@@ -41,6 +45,14 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddInfrastructureServices();
 builder.Services.AddSeeders();
+
+var supportedCultures = new[] { new CultureInfo("tr"), new CultureInfo("en") };
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("tr");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
 
 var app = builder.Build();
 
@@ -60,6 +72,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+app.UseRequestLocalization();
 
 app.UseRouting();
 

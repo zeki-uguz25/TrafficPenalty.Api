@@ -52,10 +52,27 @@ body {
 }
 
 .logout-form {
-    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 0.75rem;
+}
+
+.language-switcher {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #d1d5db;
+    font-size: 0.85rem;
+}
+
+.language-switcher a {
+    color: #d1d5db;
+    text-decoration: none;
+}
+
+.language-switcher a:hover {
+    color: #fff;
 }
 
 .user-name {

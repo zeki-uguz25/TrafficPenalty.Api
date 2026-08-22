@@ -1,7 +1,8 @@
+@using TrafficPenalty.Application.Resources
 @{
-    ViewData["Title"] = "Hata";
+    ViewData["Title"] = ApplicationResources.ErrorPageTitle;
 }
 
-<h2>Beklenmeyen bir hata oluştu</h2>
-<p>İşleminiz gerçekleştirilirken bir sorun oluştu. Lütfen tekrar deneyin veya sistem yöneticisiyle iletişime geçin.</p>
-<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ana Sayfaya Dön</a>
+<h2>@ApplicationResources.ErrorPageHeading</h2>
+<p>@ApplicationResources.ErrorPageMessage</p>
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">@ApplicationResources.BackToHome</a>

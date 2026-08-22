@@ -1,4 +1,6 @@
 using FluentValidation;
+using TrafficPenalty.Application.Common;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Entities;
 using TrafficPenalty.Domain.Enums;
 
@@ -18,7 +20,7 @@ public static class PenaltyStatusTransitionHelper
         {
             PenaltyStatus.YoneticiOnayinda => PenaltyStatus.FinansOnayinda,
             PenaltyStatus.FinansOnayinda => PenaltyStatus.Tamamlandi,
-            _ => throw new ValidationException($"'{previousStatus}' durumundaki bir ceza onaylanamaz.")
+            _ => throw new ValidationException(string.Format(ApplicationResources.PenaltyCannotBeApproved, previousStatus))
         };
 
         penalty.Status = nextStatus;
@@ -29,13 +31,13 @@ public static class PenaltyStatusTransitionHelper
 
     public static PenaltyApprovalHistory Reject(Penalty penalty, string userId, string reason)
     {
-        if (string.IsNullOrWhiteSpace(reason))
-            throw new ValidationException("Ret nedeni belirtilmelidir.");
+        string.IsNullOrWhiteSpace(reason)
+            .IfTrueThrow(new ValidationException(ApplicationResources.RejectReasonRequired));
 
         var previousStatus = penalty.Status;
 
-        if (previousStatus is not (PenaltyStatus.YoneticiOnayinda or PenaltyStatus.FinansOnayinda))
-            throw new ValidationException($"'{previousStatus}' durumundaki bir ceza reddedilemez.");
+        (previousStatus is not (PenaltyStatus.YoneticiOnayinda or PenaltyStatus.FinansOnayinda))
+            .IfTrueThrow(new ValidationException(string.Format(ApplicationResources.PenaltyCannotBeRejected, previousStatus)));
 
         penalty.Status = PenaltyStatus.Reddedildi;
         penalty.UpdatedAt = DateTime.UtcNow;
@@ -45,13 +47,13 @@ public static class PenaltyStatusTransitionHelper
 
     public static PenaltyApprovalHistory Reopen(Penalty penalty, string adminUserId, string reason)
     {
-        if (string.IsNullOrWhiteSpace(reason))
-            throw new ValidationException("Yeniden açma nedeni belirtilmelidir.");
+        string.IsNullOrWhiteSpace(reason)
+            .IfTrueThrow(new ValidationException(ApplicationResources.ReopenReasonRequired));
 
         var previousStatus = penalty.Status;
 
-        if (previousStatus is not (PenaltyStatus.Reddedildi or PenaltyStatus.Tamamlandi))
-            throw new ValidationException($"'{previousStatus}' durumundaki bir ceza yeniden açılamaz.");
+        (previousStatus is not (PenaltyStatus.Reddedildi or PenaltyStatus.Tamamlandi))
+            .IfTrueThrow(new ValidationException(string.Format(ApplicationResources.PenaltyCannotBeReopened, previousStatus)));
 
         // Yeniden açılan kayıt, ilk oluşturulduğundaki gibi tekrar Yönetici Onayı aşamasına düşer.
         penalty.Status = PenaltyStatus.YoneticiOnayinda;

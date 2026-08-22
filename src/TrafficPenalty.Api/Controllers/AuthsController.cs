@@ -7,6 +7,8 @@ namespace TrafficPenalty.Api.Controllers;
 
 public class AuthsController : BaseController
 {
+    private const string HomeControllerName = "Home";
+
     private readonly ISender _sender;
 
     public AuthsController(ISender sender)
@@ -19,7 +21,7 @@ public class AuthsController : BaseController
     public IActionResult Login()
     {
         if (User.Identity?.IsAuthenticated == true)
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction(nameof(HomeController.Index), HomeControllerName);
 
         return View();
     }
@@ -32,7 +34,7 @@ public class AuthsController : BaseController
         return ExecuteCommandAsync<bool>(
             request,
             _sender,
-            onSuccess: () => RedirectToAction("Index", "Home"),
+            onSuccess: () => RedirectToAction(nameof(HomeController.Index), HomeControllerName),
             onValidationError: () => View(request));
     }
 
