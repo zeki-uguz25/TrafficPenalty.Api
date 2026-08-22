@@ -11,6 +11,11 @@ namespace TrafficPenalty.Api.Controllers;
 /// </summary>
 public abstract class BaseController : Controller
 {
+    private const string ErrorMessageKey = "ErrorMessage";
+
+    /// <summary>
+    /// Başarısız olunca aynı sayfayı (View ile) formu koruyarak tekrar gösterir.
+    /// </summary>
     protected async Task<IActionResult> ExecuteCommandAsync<TResponse>(
         ICommand<TResponse> command,
         ISender sender,
@@ -28,5 +33,50 @@ public abstract class BaseController : Controller
             ModelState.AddModelError(string.Empty, ex.Message);
             return onValidationError();
         }
+    }
+
+    /// <summary>
+    /// Async View dönüşü gerektiren senaryolar için (ör. formu tekrar doldurmadan önce
+    /// ek veri sorgulanması gerektiğinde).
+    /// </summary>
+    protected async Task<IActionResult> ExecuteCommandAsync<TResponse>(
+        ICommand<TResponse> command,
+        ISender sender,
+        Func<IActionResult> onSuccess,
+        Func<Task<IActionResult>> onValidationError,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await sender.SendAsync(command, cancellationToken);
+            return onSuccess();
+        }
+        catch (ValidationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+            return await onValidationError();
+        }
+    }
+
+    /// <summary>
+    /// Başarısız olunca (form yerine) bir sayfaya redirect edilmesi gereken senaryolar için
+    /// (ör. Details sayfasındaki gömülü onay/ret formları). Hata mesajı TempData ile taşınır.
+    /// </summary>
+    protected async Task<IActionResult> ExecuteCommandWithRedirectAsync<TResponse>(
+        ICommand<TResponse> command,
+        ISender sender,
+        Func<IActionResult> onResult,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await sender.SendAsync(command, cancellationToken);
+        }
+        catch (ValidationException ex)
+        {
+            TempData[ErrorMessageKey] = ex.Message;
+        }
+
+        return onResult();
     }
 }

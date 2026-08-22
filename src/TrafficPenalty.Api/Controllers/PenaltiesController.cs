@@ -1,0 +1,101 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using TrafficPenalty.Api.Authorization;
+using TrafficPenalty.Application.Cqrs;
+using TrafficPenalty.Application.Handlers.Penalties.Commands;
+using TrafficPenalty.Application.Handlers.Penalties.Permissions;
+using TrafficPenalty.Application.Handlers.Penalties.Queries;
+using TrafficPenalty.Application.Handlers.Vehicles.Queries;
+using TrafficPenalty.Domain.Enums;
+
+namespace TrafficPenalty.Api.Controllers;
+
+[Authorize]
+public class PenaltiesController : BaseController
+{
+    private readonly ISender _sender;
+
+    public PenaltiesController(ISender sender)
+    {
+        _sender = sender;
+    }
+
+    public async Task<IActionResult> Index(PenaltyStatus? status, CancellationToken cancellationToken)
+    {
+        var penalties = await _sender.SendAsync(new GetPenaltiesQueryRequest { Status = status }, cancellationToken);
+        return View(penalties);
+    }
+
+    public async Task<IActionResult> Details(int id, CancellationToken cancellationToken)
+    {
+        var penalty = await _sender.SendAsync(new GetPenaltyDetailQueryRequest { Id = id }, cancellationToken);
+
+        if (penalty is null)
+            return NotFound();
+
+        return View(penalty);
+    }
+
+    [Permission(PenaltyPermissions.Create)]
+    [HttpGet]
+    public async Task<IActionResult> Create(CancellationToken cancellationToken)
+    {
+        var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest(), cancellationToken);
+        ViewBag.Vehicles = vehicles;
+        return View();
+    }
+
+    [Permission(PenaltyPermissions.Create)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(CreatePenaltyCommandRequest request, CancellationToken cancellationToken)
+    {
+        return await ExecuteCommandAsync<int>(
+            request,
+            _sender,
+            onSuccess: () => RedirectToAction(nameof(Index)),
+            onValidationError: async () =>
+            {
+                var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest(), cancellationToken);
+                ViewBag.Vehicles = vehicles;
+                return View(request);
+            },
+            cancellationToken);
+    }
+
+    [Permission(PenaltyPermissions.ApproveYonetici, PenaltyPermissions.ApproveFinans)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Approve(ApprovePenaltyCommandRequest request, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandWithRedirectAsync<bool>(
+            request,
+            _sender,
+            onResult: () => RedirectToAction(nameof(Details), new { id = request.PenaltyId }),
+            cancellationToken);
+    }
+
+    [Permission(PenaltyPermissions.RejectYonetici, PenaltyPermissions.RejectFinans)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Reject(RejectPenaltyCommandRequest request, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandWithRedirectAsync<bool>(
+            request,
+            _sender,
+            onResult: () => RedirectToAction(nameof(Details), new { id = request.PenaltyId }),
+            cancellationToken);
+    }
+
+    [Permission(PenaltyPermissions.Reopen)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Reopen(ReopenPenaltyCommandRequest request, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandWithRedirectAsync<bool>(
+            request,
+            _sender,
+            onResult: () => RedirectToAction(nameof(Details), new { id = request.PenaltyId }),
+            cancellationToken);
+    }
+}
