@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using TrafficPenalty.Api.Middleware;
 using TrafficPenalty.Infrastructure.DependencyInjection;
 using TrafficPenalty.Persistence;
 using TrafficPenalty.Persistence.Identity;
@@ -42,9 +43,10 @@ builder.Services.AddInfrastructureServices();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 

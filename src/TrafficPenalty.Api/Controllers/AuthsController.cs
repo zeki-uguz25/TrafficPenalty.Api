@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficPenalty.Application.Cqrs;
@@ -6,7 +5,7 @@ using TrafficPenalty.Application.Handlers.Auths.Commands;
 
 namespace TrafficPenalty.Api.Controllers;
 
-public class AuthsController : Controller
+public class AuthsController : BaseController
 {
     private readonly ISender _sender;
 
@@ -28,18 +27,13 @@ public class AuthsController : Controller
     [AllowAnonymous]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Login(LoginCommandRequest request)
+    public Task<IActionResult> Login(LoginCommandRequest request)
     {
-        try
-        {
-            await _sender.SendAsync<bool>(request);
-            return RedirectToAction("Index", "Home");
-        }
-        catch (ValidationException ex)
-        {
-            ModelState.AddModelError(string.Empty, ex.Message);
-            return View(request);
-        }
+        return ExecuteCommandAsync<bool>(
+            request,
+            _sender,
+            onSuccess: () => RedirectToAction("Index", "Home"),
+            onValidationError: () => View(request));
     }
 
     [Authorize]

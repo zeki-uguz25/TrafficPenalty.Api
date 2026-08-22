@@ -1,4 +1,3 @@
-using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficPenalty.Api.Authorization;
@@ -10,7 +9,7 @@ using TrafficPenalty.Application.Handlers.Vehicles.Queries;
 namespace TrafficPenalty.Api.Controllers;
 
 [Authorize]
-public class VehiclesController : Controller
+public class VehiclesController : BaseController
 {
     private readonly ISender _sender;
 
@@ -45,18 +44,14 @@ public class VehiclesController : Controller
     [Permission(VehiclePermissions.Create)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(CreateVehicleCommandRequest request, CancellationToken cancellationToken)
+    public Task<IActionResult> Create(CreateVehicleCommandRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            await _sender.SendAsync<int>(request, cancellationToken);
-            return RedirectToAction(nameof(Index));
-        }
-        catch (ValidationException ex)
-        {
-            ModelState.AddModelError(string.Empty, ex.Message);
-            return View(request);
-        }
+        return ExecuteCommandAsync<int>(
+            request,
+            _sender,
+            onSuccess: () => RedirectToAction(nameof(Index)),
+            onValidationError: () => View(request),
+            cancellationToken);
     }
 
     [Permission(VehiclePermissions.Update)]
@@ -83,21 +78,13 @@ public class VehiclesController : Controller
     [Permission(VehiclePermissions.Update)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(UpdateVehicleCommandRequest request, CancellationToken cancellationToken)
+    public Task<IActionResult> Edit(UpdateVehicleCommandRequest request, CancellationToken cancellationToken)
     {
-        try
-        {
-            await _sender.SendAsync<bool>(request, cancellationToken);
-            return RedirectToAction(nameof(Index));
-        }
-        catch (ValidationException ex)
-        {
-            ModelState.AddModelError(string.Empty, ex.Message);
-            return View(request);
-        }
-        catch (KeyNotFoundException)
-        {
-            return NotFound();
-        }
+        return ExecuteCommandAsync<bool>(
+            request,
+            _sender,
+            onSuccess: () => RedirectToAction(nameof(Index)),
+            onValidationError: () => View(request),
+            cancellationToken);
     }
 }
