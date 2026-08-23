@@ -1,6 +1,7 @@
 @model TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltyDetailQueryResponse
 @using TrafficPenalty.Api.Common
 @using static TrafficPenalty.Api.Common.PenaltyStatusDisplay
+@using static TrafficPenalty.Api.Common.ApprovalActionTypeDisplay
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Penalties.Permissions
 @using TrafficPenalty.Application.Resources
@@ -28,7 +29,7 @@
 
 @if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
 {
-    <div class="text-danger mb-3">@errorMessage</div>
+    <div class="js-toast-source" data-toast-variant="danger">@errorMessage</div>
 }
 
 <div class="page-header">
@@ -137,7 +138,7 @@
             {
                 <tr>
                     <td>@history.ActionDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@history.ActionType</td>
+                    <td>@GetLabel(history.ActionType)</td>
                     <td>@history.ActionByUserName</td>
                     <td>@GetLabel(history.PreviousStatus)</td>
                     <td>@GetLabel(history.NewStatus)</td>

@@ -1,4 +1,5 @@
 @using TrafficPenalty.Application.Common
+@using TrafficPenalty.Application.Handlers.Users.Permissions
 @using TrafficPenalty.Application.Resources
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
@@ -80,6 +81,18 @@
                     </span>
                     <span class="app-sidebar__text">@ApplicationResources.NavPenalties</span>
                 </a>
+                @if (User.HasClaim(PermissionClaimTypes.Permission, UserPermissions.GetList))
+                {
+                    <a class="@NavClass("Users")" asp-controller="Users" asp-action="Index">
+                        <span class="app-sidebar__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6" />
+                                <path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <span class="app-sidebar__text">@ApplicationResources.NavUsers</span>
+                    </a>
+                }
             </nav>
         </aside>
 
@@ -93,15 +106,21 @@
                     <span class="app-topbar__theme-icon app-topbar__theme-icon--light" aria-hidden="true">☀</span>
                     <span class="app-topbar__theme-icon app-topbar__theme-icon--dark" aria-hidden="true">☾</span>
                 </button>
-                <div class="language-switcher">
-                    <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="tr" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">TR</a>
-                    <span>|</span>
-                    <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="en" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">EN</a>
+                <div class="action-menu">
+                    <button type="button" class="action-menu__trigger action-menu__trigger--user" aria-haspopup="true" aria-expanded="false">
+                        <span class="user-name">@User.Identity!.Name</span>
+                        <span aria-hidden="true">▾</span>
+                    </button>
+                    <div class="action-menu__panel" role="menu">
+                        <a role="menuitem" class="action-menu__item" asp-controller="Profile" asp-action="Index">@ApplicationResources.ProfileMenuLabel</a>
+                        <a role="menuitem" class="action-menu__item" asp-controller="Profile" asp-action="Settings">@ApplicationResources.SettingsMenuLabel</a>
+                        <hr class="action-menu__divider" />
+                        <form asp-controller="Auths" asp-action="Logout" method="post" style="margin:0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" role="menuitem" class="action-menu__item">@ApplicationResources.Logout</button>
+                        </form>
+                    </div>
                 </div>
-                <form asp-controller="Auths" asp-action="Logout" method="post" class="logout-form">
-                    <span class="user-name">@User.Identity!.Name</span>
-                    <button type="submit" class="btn btn-link">@ApplicationResources.Logout</button>
-                </form>
             </header>
 
             <main class="app-content">
@@ -127,6 +146,7 @@ else
         </div>
     </div>
 
+    <script src="~/js/toast.js" asp-append-version="true"></script>
     <script src="~/js/sidebar.js" asp-append-version="true"></script>
     <script src="~/js/theme.js" asp-append-version="true"></script>
     <script src="~/js/filter-autosubmit.js" asp-append-version="true"></script>

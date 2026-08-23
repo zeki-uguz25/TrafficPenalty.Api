@@ -1,0 +1,29 @@
+@using System.Globalization
+@using TrafficPenalty.Application.Resources
+@{
+    ViewData["Title"] = ApplicationResources.SettingsTitle;
+    var currentCulture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+
+<div class="page-header">
+    <div>
+        <h2>@ApplicationResources.SettingsTitle</h2>
+    </div>
+</div>
+
+<div class="settings-card">
+    <div class="settings-card__row">
+        <div>
+            <div class="settings-card__label">@ApplicationResources.LanguagePreferenceLabel</div>
+            <p class="settings-card__hint">@ApplicationResources.LanguagePreferenceHint</p>
+        </div>
+        <div class="language-toggle" role="group" aria-label="@ApplicationResources.LanguagePreferenceLabel">
+            <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="tr"
+               asp-route-returnUrl="@Url.Action(nameof(TrafficPenalty.Api.Controllers.ProfileController.Settings))"
+               class="language-toggle__option @(currentCulture == "tr" ? "is-active" : "")">Türkçe</a>
+            <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="en"
+               asp-route-returnUrl="@Url.Action(nameof(TrafficPenalty.Api.Controllers.ProfileController.Settings))"
+               class="language-toggle__option @(currentCulture == "en" ? "is-active" : "")">English</a>
+        </div>
+    </div>
+</div>

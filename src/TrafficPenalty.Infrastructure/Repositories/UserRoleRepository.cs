@@ -31,4 +31,36 @@ public class UserRoleRepository : IUserRoleRepository
             .Where(u => ids.Contains(u.Id))
             .ToDictionaryAsync(u => u.Id, u => u.UserName ?? u.Email ?? u.Id, cancellationToken);
     }
+
+    public async Task<List<(string Code, string Name)>> GetAllRolesAsync(CancellationToken cancellationToken)
+    {
+        var roles = await _dbContext.Roles
+            .OrderBy(r => r.Name)
+            .Select(r => new { r.Code, r.Name })
+            .ToListAsync(cancellationToken);
+
+        return roles.Select(r => (r.Code, r.Name)).ToList();
+    }
+
+    public Task<int?> GetRoleIdByCodeAsync(string roleCode, CancellationToken cancellationToken)
+    {
+        return _dbContext.Roles
+            .Where(r => r.Code == roleCode)
+            .Select(r => (int?)r.Id)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<Dictionary<string, string>> GetRoleNamesByUserIdsAsync(IEnumerable<string> userIds, CancellationToken cancellationToken)
+    {
+        var ids = userIds.Distinct().ToList();
+
+        var rows = await _dbContext.UserRoles
+            .Where(ur => ids.Contains(ur.UserId))
+            .Select(ur => new { ur.UserId, RoleName = ur.Role!.Name })
+            .ToListAsync(cancellationToken);
+
+        return rows
+            .GroupBy(r => r.UserId)
+            .ToDictionary(g => g.Key, g => string.Join(", ", g.Select(r => r.RoleName)));
+    }
 }

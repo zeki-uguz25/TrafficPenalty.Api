@@ -97,6 +97,18 @@ namespace TrafficPenalty.Application.Resources
 
         public static string UserCreationFailed => ResourceManager.GetString("UserCreationFailed", resourceCulture)!;
 
+        public static string UserNotFound => ResourceManager.GetString("UserNotFound", resourceCulture)!;
+
+        public static string ProfileUpdateFailed => ResourceManager.GetString("ProfileUpdateFailed", resourceCulture)!;
+
+        public static string PasswordConfirmationMismatch => ResourceManager.GetString("PasswordConfirmationMismatch", resourceCulture)!;
+
+        public static string EmailAlreadyExists => ResourceManager.GetString("EmailAlreadyExists", resourceCulture)!;
+
+        public static string UserNameAlreadyExists => ResourceManager.GetString("UserNameAlreadyExists", resourceCulture)!;
+
+        public static string RoleNotFound => ResourceManager.GetString("RoleNotFound", resourceCulture)!;
+
         public static string HandlerNotFound => ResourceManager.GetString("HandlerNotFound", resourceCulture)!;
 
         // Genel / Layout
@@ -109,6 +121,8 @@ namespace TrafficPenalty.Application.Resources
         public static string NavVehicles => ResourceManager.GetString("NavVehicles", resourceCulture)!;
 
         public static string NavPenalties => ResourceManager.GetString("NavPenalties", resourceCulture)!;
+
+        public static string NavUsers => ResourceManager.GetString("NavUsers", resourceCulture)!;
 
         public static string Logout => ResourceManager.GetString("Logout", resourceCulture)!;
 
@@ -196,7 +210,31 @@ namespace TrafficPenalty.Application.Resources
 
         public static string StatusLabel => ResourceManager.GetString("StatusLabel", resourceCulture)!;
 
+        public static string PenaltyStatusNewLabel => ResourceManager.GetString("PenaltyStatusNewLabel", resourceCulture)!;
+
+        public static string PenaltyStatusManagerApprovalLabel => ResourceManager.GetString("PenaltyStatusManagerApprovalLabel", resourceCulture)!;
+
+        public static string PenaltyStatusFinanceApprovalLabel => ResourceManager.GetString("PenaltyStatusFinanceApprovalLabel", resourceCulture)!;
+
         public static string PenaltyStatusCompletedLabel => ResourceManager.GetString("PenaltyStatusCompletedLabel", resourceCulture)!;
+
+        public static string PenaltyStatusRejectedLabel => ResourceManager.GetString("PenaltyStatusRejectedLabel", resourceCulture)!;
+
+        public static string VehicleTypeBinekLabel => ResourceManager.GetString("VehicleTypeBinekLabel", resourceCulture)!;
+
+        public static string VehicleTypeCekiciLabel => ResourceManager.GetString("VehicleTypeCekiciLabel", resourceCulture)!;
+
+        public static string VehicleTypeDorseLabel => ResourceManager.GetString("VehicleTypeDorseLabel", resourceCulture)!;
+
+        public static string VehicleTypeKiralikAracLabel => ResourceManager.GetString("VehicleTypeKiralikAracLabel", resourceCulture)!;
+
+        public static string ApprovalActionApproveLabel => ResourceManager.GetString("ApprovalActionApproveLabel", resourceCulture)!;
+
+        public static string ApprovalActionRejectLabel => ResourceManager.GetString("ApprovalActionRejectLabel", resourceCulture)!;
+
+        public static string ApprovalActionReopenLabel => ResourceManager.GetString("ApprovalActionReopenLabel", resourceCulture)!;
+
+        public static string ApprovalActionEditLabel => ResourceManager.GetString("ApprovalActionEditLabel", resourceCulture)!;
 
         public static string NoPenaltiesMessage => ResourceManager.GetString("NoPenaltiesMessage", resourceCulture)!;
 
@@ -279,5 +317,49 @@ namespace TrafficPenalty.Application.Resources
         public static string AllStatusesOption => ResourceManager.GetString("AllStatusesOption", resourceCulture)!;
 
         public static string PlateNumberFilterPlaceholder => ResourceManager.GetString("PlateNumberFilterPlaceholder", resourceCulture)!;
+
+        public static string UsersPageTitle => ResourceManager.GetString("UsersPageTitle", resourceCulture)!;
+
+        public static string UsersEyebrow => ResourceManager.GetString("UsersEyebrow", resourceCulture)!;
+
+        public static string CreateUserButton => ResourceManager.GetString("CreateUserButton", resourceCulture)!;
+
+        public static string CreateUserPageTitle => ResourceManager.GetString("CreateUserPageTitle", resourceCulture)!;
+
+        public static string UserNameLabel => ResourceManager.GetString("UserNameLabel", resourceCulture)!;
+
+        public static string FirstNameLabel => ResourceManager.GetString("FirstNameLabel", resourceCulture)!;
+
+        public static string LastNameLabel => ResourceManager.GetString("LastNameLabel", resourceCulture)!;
+
+        public static string RoleLabel => ResourceManager.GetString("RoleLabel", resourceCulture)!;
+
+        public static string SelectRolePlaceholder => ResourceManager.GetString("SelectRolePlaceholder", resourceCulture)!;
+
+        public static string NoUsersMessage => ResourceManager.GetString("NoUsersMessage", resourceCulture)!;
+
+        public static string ProfileMenuLabel => ResourceManager.GetString("ProfileMenuLabel", resourceCulture)!;
+
+        public static string SettingsMenuLabel => ResourceManager.GetString("SettingsMenuLabel", resourceCulture)!;
+
+        public static string ProfileTitle => ResourceManager.GetString("ProfileTitle", resourceCulture)!;
+
+        public static string SettingsTitle => ResourceManager.GetString("SettingsTitle", resourceCulture)!;
+
+        public static string CurrentPasswordLabel => ResourceManager.GetString("CurrentPasswordLabel", resourceCulture)!;
+
+        public static string NewPasswordLabel => ResourceManager.GetString("NewPasswordLabel", resourceCulture)!;
+
+        public static string ConfirmNewPasswordLabel => ResourceManager.GetString("ConfirmNewPasswordLabel", resourceCulture)!;
+
+        public static string LanguagePreferenceLabel => ResourceManager.GetString("LanguagePreferenceLabel", resourceCulture)!;
+
+        public static string LanguagePreferenceHint => ResourceManager.GetString("LanguagePreferenceHint", resourceCulture)!;
+
+        public static string ProfileUpdatedMessage => ResourceManager.GetString("ProfileUpdatedMessage", resourceCulture)!;
+
+        public static string PasswordChangedMessage => ResourceManager.GetString("PasswordChangedMessage", resourceCulture)!;
+
+        public static string ChangePasswordButton => ResourceManager.GetString("ChangePasswordButton", resourceCulture)!;
     }
 }

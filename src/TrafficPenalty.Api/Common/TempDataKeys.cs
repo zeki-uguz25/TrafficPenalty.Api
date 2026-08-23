@@ -7,4 +7,5 @@ namespace TrafficPenalty.Api.Common;
 public static class TempDataKeys
 {
     public const string ErrorMessage = "ErrorMessage";
+    public const string SuccessMessage = "SuccessMessage";
 }

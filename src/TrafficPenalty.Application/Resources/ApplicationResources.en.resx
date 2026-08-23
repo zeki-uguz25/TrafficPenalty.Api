@@ -118,6 +118,24 @@
   <data name="UserCreationFailed" xml:space="preserve">
     <value>Could not create user '{0}': {1}</value>
   </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>User not found.</value>
+  </data>
+  <data name="ProfileUpdateFailed" xml:space="preserve">
+    <value>Could not save changes: {0}</value>
+  </data>
+  <data name="PasswordConfirmationMismatch" xml:space="preserve">
+    <value>Password confirmation does not match the new password.</value>
+  </data>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>A user with this email address is already registered.</value>
+  </data>
+  <data name="UserNameAlreadyExists" xml:space="preserve">
+    <value>A user with this username is already registered.</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>The selected role was not found.</value>
+  </data>
   <data name="HandlerNotFound" xml:space="preserve">
     <value>No handler found for request '{0}'.</value>
   </data>
@@ -269,8 +287,48 @@
   <data name="StatusLabel" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="PenaltyStatusNewLabel" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="PenaltyStatusManagerApprovalLabel" xml:space="preserve">
+    <value>Manager Approval</value>
+  </data>
+  <data name="PenaltyStatusFinanceApprovalLabel" xml:space="preserve">
+    <value>Finance Approval</value>
+  </data>
   <data name="PenaltyStatusCompletedLabel" xml:space="preserve">
     <value>Approved</value>
+  </data>
+  <data name="PenaltyStatusRejectedLabel" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+
+  <!-- Vehicle types -->
+  <data name="VehicleTypeBinekLabel" xml:space="preserve">
+    <value>Passenger Car</value>
+  </data>
+  <data name="VehicleTypeCekiciLabel" xml:space="preserve">
+    <value>Tow Truck</value>
+  </data>
+  <data name="VehicleTypeDorseLabel" xml:space="preserve">
+    <value>Trailer</value>
+  </data>
+  <data name="VehicleTypeKiralikAracLabel" xml:space="preserve">
+    <value>Rental Vehicle</value>
+  </data>
+
+  <!-- Approval action types -->
+  <data name="ApprovalActionApproveLabel" xml:space="preserve">
+    <value>Approval</value>
+  </data>
+  <data name="ApprovalActionRejectLabel" xml:space="preserve">
+    <value>Rejection</value>
+  </data>
+  <data name="ApprovalActionReopenLabel" xml:space="preserve">
+    <value>Reopened</value>
+  </data>
+  <data name="ApprovalActionEditLabel" xml:space="preserve">
+    <value>Edited</value>
   </data>
   <data name="NoPenaltiesMessage" xml:space="preserve">
     <value>No penalties registered yet.</value>
@@ -387,12 +445,82 @@
     <value>Clear</value>
   </data>
   <data name="AllVehicleTypesOption" xml:space="preserve">
-    <value>-- All Vehicle Types --</value>
+    <value>All</value>
   </data>
   <data name="AllStatusesOption" xml:space="preserve">
-    <value>-- All Statuses --</value>
+    <value>All</value>
   </data>
   <data name="PlateNumberFilterPlaceholder" xml:space="preserve">
     <value>Search by plate...</value>
+  </data>
+
+  <!-- Users -->
+  <data name="UsersPageTitle" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="UsersEyebrow" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="CreateUserButton" xml:space="preserve">
+    <value>New User</value>
+  </data>
+  <data name="CreateUserPageTitle" xml:space="preserve">
+    <value>New User</value>
+  </data>
+  <data name="UserNameLabel" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="FirstNameLabel" xml:space="preserve">
+    <value>First Name</value>
+  </data>
+  <data name="LastNameLabel" xml:space="preserve">
+    <value>Last Name</value>
+  </data>
+  <data name="RoleLabel" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="SelectRolePlaceholder" xml:space="preserve">
+    <value>-- Select Role --</value>
+  </data>
+  <data name="NoUsersMessage" xml:space="preserve">
+    <value>No users registered yet.</value>
+  </data>
+
+  <!-- Profile / Settings -->
+  <data name="ProfileMenuLabel" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="SettingsMenuLabel" xml:space="preserve">
+    <value>My Settings</value>
+  </data>
+  <data name="ProfileTitle" xml:space="preserve">
+    <value>My Profile</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>My Settings</value>
+  </data>
+  <data name="CurrentPasswordLabel" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>Confirm New Password</value>
+  </data>
+  <data name="LanguagePreferenceLabel" xml:space="preserve">
+    <value>Language Preference</value>
+  </data>
+  <data name="LanguagePreferenceHint" xml:space="preserve">
+    <value>Choose the language the app interface is displayed in.</value>
+  </data>
+  <data name="ProfileUpdatedMessage" xml:space="preserve">
+    <value>Your profile has been updated.</value>
+  </data>
+  <data name="PasswordChangedMessage" xml:space="preserve">
+    <value>Your password has been changed successfully.</value>
+  </data>
+  <data name="ChangePasswordButton" xml:space="preserve">
+    <value>Change Password</value>
   </data>
 </root>

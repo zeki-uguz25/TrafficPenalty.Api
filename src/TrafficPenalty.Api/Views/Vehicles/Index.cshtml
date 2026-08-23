@@ -1,5 +1,6 @@
 @model TrafficPenalty.Application.Common.Paging.PageResult<TrafficPenalty.Application.Handlers.Vehicles.Queries.GetVehiclesQueryResponse>
 @using TrafficPenalty.Api.Common
+@using static TrafficPenalty.Api.Common.VehicleTypeDisplay
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Vehicles.Permissions
 @using TrafficPenalty.Application.Resources
@@ -27,7 +28,7 @@
         <option value="">@ApplicationResources.AllVehicleTypesOption</option>
         @foreach (var type in Enum.GetValues<VehicleType>())
         {
-            <option value="@type" selected="@(currentVehicleType == type.ToString())">@type</option>
+            <option value="@type" selected="@(currentVehicleType == type.ToString())">@GetLabel(type)</option>
         }
     </select>
     <a asp-action="Index" class="btn btn-link">@ApplicationResources.ClearFilterButton</a>
@@ -35,11 +36,19 @@
 
 @if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
 {
-    <div class="text-danger mb-3">@errorMessage</div>
+    <div class="js-toast-source" data-toast-variant="danger">@errorMessage</div>
 }
 
 <div class="table-wrap">
     <table>
+        <colgroup>
+            <col style="width: 4rem" />
+            <col style="width: 14rem" />
+            <col style="width: 12rem" />
+            <col style="width: 16rem" />
+            <col style="width: 16rem" />
+            <col style="width: 3.5rem" />
+        </colgroup>
         <thead>
             <tr>
                 <th>@ApplicationResources.RowNumberLabel</th>
@@ -60,7 +69,7 @@
                 <tr>
                     <td class="numeric">@rowNumber</td>
                     <td>@vehicle.PlateNumber</td>
-                    <td>@vehicle.VehicleType</td>
+                    <td>@GetLabel(vehicle.VehicleType)</td>
                     <td>@vehicle.Brand</td>
                     <td>@vehicle.Model</td>
                     <td>

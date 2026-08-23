@@ -12,7 +12,12 @@ using TrafficPenalty.Persistence.Seeder;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+// FluentValidation zaten her command için tek, okunabilir bir hata mesajı üretiyor;
+// ASP.NET Core'un non-nullable string alanlar için kendiliğinden ekleyip aynı formda
+// tekrar "The X field is required." şeklinde gösterdiği implicit-required kontrolü
+// kapatılıyor ki formlar çift/karmaşık hata listesi göstermesin.
+builder.Services.AddControllersWithViews()
+    .AddMvcOptions(options => options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));

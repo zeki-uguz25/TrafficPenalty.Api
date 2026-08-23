@@ -56,24 +56,6 @@
     window.addEventListener("scroll", function () { closeAll(); }, true);
     window.addEventListener("resize", function () { closeAll(); });
 
-    function showToast(message) {
-        var toast = document.createElement("div");
-        toast.className = "toast toast--danger";
-        toast.textContent = message;
-        document.body.appendChild(toast);
-
-        requestAnimationFrame(function () {
-            toast.classList.add("toast--visible");
-        });
-
-        setTimeout(function () {
-            toast.classList.remove("toast--visible");
-            toast.addEventListener("transitionend", function () {
-                toast.remove();
-            }, { once: true });
-        }, 3000);
-    }
-
     document.addEventListener("submit", function (e) {
         var form = e.target;
         if (!form.matches(".action-menu__delete-form")) return;
@@ -82,7 +64,7 @@
         if (blockedMessage) {
             e.preventDefault();
             closeAll();
-            showToast(blockedMessage);
+            window.showToast(blockedMessage);
             return;
         }
 

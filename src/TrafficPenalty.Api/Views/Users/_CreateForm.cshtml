@@ -1,0 +1,57 @@
+@model TrafficPenalty.Application.Handlers.Users.Commands.CreateUserCommandRequest
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using TrafficPenalty.Application.Resources
+@{
+    var roles = (List<SelectListItem>)ViewBag.Roles;
+}
+
+<div class="modal-header">
+    <h2>@ApplicationResources.CreateUserPageTitle</h2>
+    <a asp-action="Index" class="modal-close" aria-label="@ApplicationResources.CancelButton">&times;</a>
+</div>
+
+<form asp-action="Create" method="post">
+    <div class="modal-body">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">@ApplicationResources.EmailLabel</label>
+            <input asp-for="Email" class="form-control" type="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserName" class="form-label">@ApplicationResources.UserNameLabel</label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="FirstName" class="form-label">@ApplicationResources.FirstNameLabel</label>
+            <input asp-for="FirstName" class="form-control" />
+            <span asp-validation-for="FirstName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LastName" class="form-label">@ApplicationResources.LastNameLabel</label>
+            <input asp-for="LastName" class="form-control" />
+            <span asp-validation-for="LastName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">@ApplicationResources.PasswordLabel</label>
+            <input asp-for="Password" class="form-control" type="password" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="RoleCode" class="form-label">@ApplicationResources.RoleLabel</label>
+            <select asp-for="RoleCode" class="form-control">
+                <option value="">@ApplicationResources.SelectRolePlaceholder</option>
+                @foreach (var role in roles)
+                {
+                    <option value="@role.Value">@role.Text</option>
+                }
+            </select>
+            <span asp-validation-for="RoleCode" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <a asp-action="Index" class="btn btn-link modal-close">@ApplicationResources.CancelButton</a>
+        <button type="submit" class="btn btn-primary">@ApplicationResources.SaveButton</button>
+    </div>
+</form>

@@ -1,0 +1,50 @@
+@model TrafficPenalty.Api.Common.ProfilePageViewModel
+@using TrafficPenalty.Api.Common
+@using TrafficPenalty.Application.Resources
+@{
+    ViewData["Title"] = ApplicationResources.ProfileTitle;
+}
+
+<div class="page-header">
+    <div>
+        <h2>@ApplicationResources.ProfileTitle</h2>
+    </div>
+</div>
+
+@if (TempData[TempDataKeys.SuccessMessage] is string successMessage)
+{
+    <div class="js-toast-source" data-toast-variant="success">@successMessage</div>
+}
+
+<form asp-action="Index" method="post" class="mb-4">
+    <div asp-validation-summary="All" class="js-toast-source" data-toast-variant="danger"></div>
+    <div class="mb-3">
+        <label asp-for="UpdateForm.UserName" class="form-label">@ApplicationResources.UserNameLabel</label>
+        <input asp-for="UpdateForm.UserName" class="form-control" />
+        <span asp-validation-for="UpdateForm.UserName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="UpdateForm.Email" class="form-label">@ApplicationResources.EmailLabel</label>
+        <input asp-for="UpdateForm.Email" class="form-control" type="email" />
+        <span asp-validation-for="UpdateForm.Email" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">@ApplicationResources.SaveButton</button>
+</form>
+
+<h3>@ApplicationResources.ChangePasswordButton</h3>
+<form asp-action="ChangePassword" method="post">
+    <div asp-validation-summary="All" class="js-toast-source" data-toast-variant="danger"></div>
+    <div class="mb-3">
+        <label for="CurrentPassword" class="form-label">@ApplicationResources.CurrentPasswordLabel</label>
+        <input name="CurrentPassword" id="CurrentPassword" value="@Model.PasswordForm.CurrentPassword" class="form-control" type="password" autocomplete="current-password" />
+    </div>
+    <div class="mb-3">
+        <label for="NewPassword" class="form-label">@ApplicationResources.NewPasswordLabel</label>
+        <input name="NewPassword" id="NewPassword" value="@Model.PasswordForm.NewPassword" class="form-control" type="password" autocomplete="new-password" />
+    </div>
+    <div class="mb-3">
+        <label for="ConfirmNewPassword" class="form-label">@ApplicationResources.ConfirmNewPasswordLabel</label>
+        <input name="ConfirmNewPassword" id="ConfirmNewPassword" value="@Model.PasswordForm.ConfirmNewPassword" class="form-control" type="password" autocomplete="new-password" />
+    </div>
+    <button type="submit" class="btn btn-primary">@ApplicationResources.ChangePasswordButton</button>
+</form>

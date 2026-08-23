@@ -1,4 +1,5 @@
 @model TrafficPenalty.Application.Handlers.Vehicles.Commands.CreateVehicleCommandRequest
+@using static TrafficPenalty.Api.Common.VehicleTypeDisplay
 @using TrafficPenalty.Application.Resources
 @using TrafficPenalty.Domain.Enums
 
@@ -17,7 +18,12 @@
         </div>
         <div class="mb-3">
             <label asp-for="VehicleType" class="form-label">@ApplicationResources.VehicleTypeLabel</label>
-            <select asp-for="VehicleType" class="form-control" asp-items="Html.GetEnumSelectList<VehicleType>()"></select>
+            <select asp-for="VehicleType" class="form-control">
+                @foreach (var type in Enum.GetValues<VehicleType>())
+                {
+                    <option value="@type">@GetLabel(type)</option>
+                }
+            </select>
             <span asp-validation-for="VehicleType" class="text-danger"></span>
         </div>
         <div class="mb-3">

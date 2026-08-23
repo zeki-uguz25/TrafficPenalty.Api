@@ -118,6 +118,24 @@
   <data name="UserCreationFailed" xml:space="preserve">
     <value>'{0}' kullanıcısı oluşturulamadı: {1}</value>
   </data>
+  <data name="UserNotFound" xml:space="preserve">
+    <value>Kullanıcı bulunamadı.</value>
+  </data>
+  <data name="ProfileUpdateFailed" xml:space="preserve">
+    <value>Güncelleme yapılamadı: {0}</value>
+  </data>
+  <data name="PasswordConfirmationMismatch" xml:space="preserve">
+    <value>Şifre tekrarı, yeni şifre ile eşleşmiyor.</value>
+  </data>
+  <data name="EmailAlreadyExists" xml:space="preserve">
+    <value>Bu e-posta adresine sahip bir kullanıcı zaten kayıtlı.</value>
+  </data>
+  <data name="UserNameAlreadyExists" xml:space="preserve">
+    <value>Bu kullanıcı adına sahip bir kullanıcı zaten kayıtlı.</value>
+  </data>
+  <data name="RoleNotFound" xml:space="preserve">
+    <value>Seçilen rol bulunamadı.</value>
+  </data>
   <data name="HandlerNotFound" xml:space="preserve">
     <value>'{0}' isteği için bir handler bulunamadı.</value>
   </data>
@@ -137,6 +155,9 @@
   </data>
   <data name="NavPenalties" xml:space="preserve">
     <value>Cezalar</value>
+  </data>
+  <data name="NavUsers" xml:space="preserve">
+    <value>Kullanıcılar</value>
   </data>
   <data name="Logout" xml:space="preserve">
     <value>Çıkış Yap</value>
@@ -269,8 +290,48 @@
   <data name="StatusLabel" xml:space="preserve">
     <value>Durum</value>
   </data>
+  <data name="PenaltyStatusNewLabel" xml:space="preserve">
+    <value>Yeni</value>
+  </data>
+  <data name="PenaltyStatusManagerApprovalLabel" xml:space="preserve">
+    <value>Yönetici Onayında</value>
+  </data>
+  <data name="PenaltyStatusFinanceApprovalLabel" xml:space="preserve">
+    <value>Finans Onayında</value>
+  </data>
   <data name="PenaltyStatusCompletedLabel" xml:space="preserve">
     <value>Onaylandı</value>
+  </data>
+  <data name="PenaltyStatusRejectedLabel" xml:space="preserve">
+    <value>Reddedildi</value>
+  </data>
+
+  <!-- Vehicle types -->
+  <data name="VehicleTypeBinekLabel" xml:space="preserve">
+    <value>Binek</value>
+  </data>
+  <data name="VehicleTypeCekiciLabel" xml:space="preserve">
+    <value>Çekici</value>
+  </data>
+  <data name="VehicleTypeDorseLabel" xml:space="preserve">
+    <value>Dorse</value>
+  </data>
+  <data name="VehicleTypeKiralikAracLabel" xml:space="preserve">
+    <value>Kiralık Araç</value>
+  </data>
+
+  <!-- Approval action types -->
+  <data name="ApprovalActionApproveLabel" xml:space="preserve">
+    <value>Onay</value>
+  </data>
+  <data name="ApprovalActionRejectLabel" xml:space="preserve">
+    <value>Ret</value>
+  </data>
+  <data name="ApprovalActionReopenLabel" xml:space="preserve">
+    <value>Yeniden Açma</value>
+  </data>
+  <data name="ApprovalActionEditLabel" xml:space="preserve">
+    <value>Düzenleme</value>
   </data>
   <data name="NoPenaltiesMessage" xml:space="preserve">
     <value>Henüz kayıtlı ceza yok.</value>
@@ -387,12 +448,82 @@
     <value>Temizle</value>
   </data>
   <data name="AllVehicleTypesOption" xml:space="preserve">
-    <value>-- Tüm Araç Tipleri --</value>
+    <value>Tümü</value>
   </data>
   <data name="AllStatusesOption" xml:space="preserve">
-    <value>-- Tüm Durumlar --</value>
+    <value>Tümü</value>
   </data>
   <data name="PlateNumberFilterPlaceholder" xml:space="preserve">
     <value>Plaka ile ara...</value>
+  </data>
+
+  <!-- Users -->
+  <data name="UsersPageTitle" xml:space="preserve">
+    <value>Kullanıcılar</value>
+  </data>
+  <data name="UsersEyebrow" xml:space="preserve">
+    <value>Kullanıcı Yönetimi</value>
+  </data>
+  <data name="CreateUserButton" xml:space="preserve">
+    <value>Yeni Kullanıcı</value>
+  </data>
+  <data name="CreateUserPageTitle" xml:space="preserve">
+    <value>Yeni Kullanıcı</value>
+  </data>
+  <data name="UserNameLabel" xml:space="preserve">
+    <value>Kullanıcı Adı</value>
+  </data>
+  <data name="FirstNameLabel" xml:space="preserve">
+    <value>Ad</value>
+  </data>
+  <data name="LastNameLabel" xml:space="preserve">
+    <value>Soyad</value>
+  </data>
+  <data name="RoleLabel" xml:space="preserve">
+    <value>Rol</value>
+  </data>
+  <data name="SelectRolePlaceholder" xml:space="preserve">
+    <value>-- Rol Seçin --</value>
+  </data>
+  <data name="NoUsersMessage" xml:space="preserve">
+    <value>Henüz kayıtlı kullanıcı yok.</value>
+  </data>
+
+  <!-- Profile / Settings -->
+  <data name="ProfileMenuLabel" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="SettingsMenuLabel" xml:space="preserve">
+    <value>Ayarlarım</value>
+  </data>
+  <data name="ProfileTitle" xml:space="preserve">
+    <value>Profilim</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Ayarlarım</value>
+  </data>
+  <data name="CurrentPasswordLabel" xml:space="preserve">
+    <value>Mevcut Şifre</value>
+  </data>
+  <data name="NewPasswordLabel" xml:space="preserve">
+    <value>Yeni Şifre</value>
+  </data>
+  <data name="ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>Yeni Şifre (Tekrar)</value>
+  </data>
+  <data name="LanguagePreferenceLabel" xml:space="preserve">
+    <value>Dil Tercihi</value>
+  </data>
+  <data name="LanguagePreferenceHint" xml:space="preserve">
+    <value>Uygulama arayüzünün görüntüleneceği dili seçin.</value>
+  </data>
+  <data name="ProfileUpdatedMessage" xml:space="preserve">
+    <value>Profil bilgileriniz güncellendi.</value>
+  </data>
+  <data name="PasswordChangedMessage" xml:space="preserve">
+    <value>Şifreniz başarıyla değiştirildi.</value>
+  </data>
+  <data name="ChangePasswordButton" xml:space="preserve">
+    <value>Şifreyi Değiştir</value>
   </data>
 </root>

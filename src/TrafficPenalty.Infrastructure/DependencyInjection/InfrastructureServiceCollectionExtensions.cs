@@ -8,6 +8,10 @@ using TrafficPenalty.Application.Handlers.Auths.Queries;
 using TrafficPenalty.Application.Handlers.Dashboard.Queries;
 using TrafficPenalty.Application.Handlers.Penalties.Commands;
 using TrafficPenalty.Application.Handlers.Penalties.Queries;
+using TrafficPenalty.Application.Handlers.Profile.Commands;
+using TrafficPenalty.Application.Handlers.Profile.Queries;
+using TrafficPenalty.Application.Handlers.Users.Commands;
+using TrafficPenalty.Application.Handlers.Users.Queries;
 using TrafficPenalty.Application.Handlers.Vehicles.Commands;
 using TrafficPenalty.Application.Handlers.Vehicles.Queries;
 using TrafficPenalty.Infrastructure.Repositories;
@@ -22,6 +26,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<ISignInService, SignInService>();
+        services.AddScoped<IUserManagementService, UserManagementService>();
 
         services.AddScoped<IVehicleRepository, VehicleRepository>();
         services.AddScoped<IPenaltyRepository, PenaltyRepository>();
@@ -49,6 +54,13 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>, GetPenaltyDetailQueryHandler>();
 
         services.AddScoped<IQueryHandler<GetDashboardSummaryQueryRequest, GetDashboardSummaryQueryResponse>, GetDashboardSummaryQueryHandler>();
+
+        services.AddScoped<ICommandHandler<CreateUserCommandRequest, string>, CreateUserCommandHandler>();
+        services.AddScoped<IQueryHandler<GetUsersQueryRequest, List<GetUsersQueryResponse>>, GetUsersQueryHandler>();
+
+        services.AddScoped<ICommandHandler<UpdateProfileCommandRequest, bool>, UpdateProfileCommandHandler>();
+        services.AddScoped<ICommandHandler<ChangePasswordCommandRequest, bool>, ChangePasswordCommandHandler>();
+        services.AddScoped<IQueryHandler<GetProfileQueryRequest, UserProfileDto>, GetProfileQueryHandler>();
 
         return services;
     }

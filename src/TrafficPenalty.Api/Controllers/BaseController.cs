@@ -20,6 +20,17 @@ public abstract class BaseController : Controller
     protected bool IsAjaxRequest => Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
     /// <summary>
+    /// FluentValidation'ın ValidateAndThrowAsync'i, birden fazla kural ihlal edildiğinde
+    /// ValidationException.Message'a hepsini tek bir ham "Validation failed: --Field: '...'.
+    /// Severity: Error--..." metnine birleştirir; bu haliyle kullanıcıya gösterilecek gibi
+    /// değildir. Validator'dan gelen ilk hatanın kullanıcı dostu mesajını (ErrorMessage) alır;
+    /// handler'ların elle fırlattığı tek mesajlı ValidationException'larda (Errors boş) ex.Message
+    /// zaten okunabilir olduğu için değişmeden kullanılır.
+    /// </summary>
+    private static string GetDisplayMessage(ValidationException ex) =>
+        ex.Errors.FirstOrDefault()?.ErrorMessage ?? ex.Message;
+
+    /// <summary>
     /// Başarısız olunca aynı sayfayı (View ile) formu koruyarak tekrar gösterir.
     /// </summary>
     protected async Task<IActionResult> ExecuteCommandAsync<TResponse>(
@@ -36,7 +47,7 @@ public abstract class BaseController : Controller
         }
         catch (ValidationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, GetDisplayMessage(ex));
             return onValidationError();
         }
         catch (KeyNotFoundException)
@@ -63,7 +74,7 @@ public abstract class BaseController : Controller
         }
         catch (ValidationException ex)
         {
-            ModelState.AddModelError(string.Empty, ex.Message);
+            ModelState.AddModelError(string.Empty, GetDisplayMessage(ex));
             return await onValidationError();
         }
         catch (KeyNotFoundException)
@@ -88,7 +99,7 @@ public abstract class BaseController : Controller
         }
         catch (ValidationException ex)
         {
-            TempData[TempDataKeys.ErrorMessage] = ex.Message;
+            TempData[TempDataKeys.ErrorMessage] = GetDisplayMessage(ex);
         }
         catch (KeyNotFoundException ex)
         {

@@ -34,6 +34,29 @@ public class SignInService : ISignInService
         if (!passwordValid)
             return new PasswordSignInResult { Succeeded = false, ErrorMessage = ApplicationResources.InvalidCredentials };
 
+        var claims = await BuildClaimsAsync(user);
+        await _signInManager.SignInWithClaimsAsync(user, isPersistent: false, additionalClaims: claims);
+
+        return new PasswordSignInResult { Succeeded = true, UserId = user.Id };
+    }
+
+    public async Task SignOutAsync()
+    {
+        await _signInManager.SignOutAsync();
+    }
+
+    public async Task RefreshClaimsAsync(string userId)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+        if (user is null)
+            return;
+
+        var claims = await BuildClaimsAsync(user);
+        await _signInManager.SignInWithClaimsAsync(user, isPersistent: false, additionalClaims: claims);
+    }
+
+    private async Task<List<Claim>> BuildClaimsAsync(User user)
+    {
         var permissionCodes = await _userRoleRepository.GetPermissionCodesAsync(user.Id, CancellationToken.None);
 
         var claims = new List<Claim>
@@ -44,13 +67,6 @@ public class SignInService : ISignInService
         };
         claims.AddRange(permissionCodes.Select(code => new Claim(PermissionClaimTypes.Permission, code)));
 
-        await _signInManager.SignInWithClaimsAsync(user, isPersistent: false, additionalClaims: claims);
-
-        return new PasswordSignInResult { Succeeded = true, UserId = user.Id };
-    }
-
-    public async Task SignOutAsync()
-    {
-        await _signInManager.SignOutAsync();
+        return claims;
     }
 }

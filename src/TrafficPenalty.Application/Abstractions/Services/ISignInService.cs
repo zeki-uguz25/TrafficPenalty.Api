@@ -9,6 +9,13 @@ public interface ISignInService
 {
     Task<PasswordSignInResult> PasswordSignInAsync(string email, string password);
     Task SignOutAsync();
+
+    /// <summary>
+    /// Zaten kimliği doğrulanmış kullanıcının cookie'sindeki claim'leri (kullanıcı adı, e-posta,
+    /// izinler) DB'deki güncel bilgiyle yeniden kurar. Profil bilgisi/şifre değişikliği sonrası
+    /// kullanıcı dışarı atılmadan oturumun güncel kalması için kullanılır.
+    /// </summary>
+    Task RefreshClaimsAsync(string userId);
 }
 
 public class PasswordSignInResult
