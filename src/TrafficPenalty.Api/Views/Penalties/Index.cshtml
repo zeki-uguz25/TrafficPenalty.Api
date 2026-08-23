@@ -81,7 +81,7 @@
                             Id = penalty.Id,
                             Controller = "Penalties",
                             EditAction = "Edit",
-                            CanEdit = User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Update),
+                            CanEdit = penalty.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Update),
                             EditIsModal = true,
                             CanDelete = User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Delete),
                             DeleteConfirmMessage = ApplicationResources.ConfirmDeletePenalty

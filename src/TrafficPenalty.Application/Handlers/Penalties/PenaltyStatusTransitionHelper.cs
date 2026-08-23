@@ -48,10 +48,15 @@ public static class PenaltyStatusTransitionHelper
     /// <summary>
     /// Cezanın tutar/tarih/konum/açıklama gibi alanlarında yapılan düzenlemeyi (durum değişikliği
     /// olmadan) onay geçmişine "Düzenleme" kaydı olarak işler. Hangi alanların değiştiği,
-    /// history kaydının Description'ında eski/yeni değer özeti olarak tutulur.
+    /// history kaydının Description'ında eski/yeni değer özeti olarak tutulur. Sadece henüz hiç
+    /// onay/red işlemi görmemiş (YoneticiOnayinda) cezalar düzenlenebilir; süreç ilerlemiş bir
+    /// kayıt önce Reopen ile bu duruma geri döndürülmeden düzenlenemez.
     /// </summary>
     public static PenaltyApprovalHistory Update(Penalty penalty, string userId, string changeSummary)
     {
+        (penalty.Status is not PenaltyStatus.YoneticiOnayinda)
+            .IfTrueThrow(new ValidationException(string.Format(ApplicationResources.PenaltyCannotBeUpdated, penalty.Status)));
+
         return BuildHistory(penalty.Id, userId, ApprovalActionType.Duzenleme, changeSummary, penalty.Status, penalty.Status);
     }
 

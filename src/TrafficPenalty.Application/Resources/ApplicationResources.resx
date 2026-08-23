@@ -70,6 +70,9 @@
   <data name="PenaltyCannotBeApproved" xml:space="preserve">
     <value>'{0}' durumundaki bir ceza onaylanamaz.</value>
   </data>
+  <data name="PenaltyCannotBeUpdated" xml:space="preserve">
+    <value>'{0}' durumundaki bir ceza düzenlenemez. Sadece Yönetici Onayı bekleyen, henüz işlem görmemiş cezalar düzenlenebilir. Düzenlemek için önce cezayı yeniden açmanız gerekir.</value>
+  </data>
   <data name="PenaltyCannotBeRejected" xml:space="preserve">
     <value>'{0}' durumundaki bir ceza reddedilemez.</value>
   </data>

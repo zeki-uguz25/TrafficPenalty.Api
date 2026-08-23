@@ -65,6 +65,8 @@ namespace TrafficPenalty.Application.Resources
 
         public static string PenaltyCannotBeApproved => ResourceManager.GetString("PenaltyCannotBeApproved", resourceCulture)!;
 
+        public static string PenaltyCannotBeUpdated => ResourceManager.GetString("PenaltyCannotBeUpdated", resourceCulture)!;
+
         public static string PenaltyCannotBeRejected => ResourceManager.GetString("PenaltyCannotBeRejected", resourceCulture)!;
 
         public static string PenaltyCannotBeReopened => ResourceManager.GetString("PenaltyCannotBeReopened", resourceCulture)!;

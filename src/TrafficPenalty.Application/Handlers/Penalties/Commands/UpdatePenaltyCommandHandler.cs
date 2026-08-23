@@ -65,6 +65,10 @@ public class UpdatePenaltyCommandHandler : ICommandHandler<UpdatePenaltyCommandR
         if (penalty.Description != newDescription)
             changedFields.Add(ApplicationResources.PenaltyChangeDescription);
 
+        var userId = _currentUserService.GetUserId();
+        var changeSummary = string.Join(" | ", changedFields);
+        var history = PenaltyStatusTransitionHelper.Update(penalty, userId, changeSummary);
+
         penalty.Amount = request.Amount;
         penalty.PenaltyDate = request.PenaltyDate;
         penalty.Description = newDescription;
@@ -73,9 +77,6 @@ public class UpdatePenaltyCommandHandler : ICommandHandler<UpdatePenaltyCommandR
 
         if (changedFields.Count > 0)
         {
-            var userId = _currentUserService.GetUserId();
-            var changeSummary = string.Join(" | ", changedFields);
-            var history = PenaltyStatusTransitionHelper.Update(penalty, userId, changeSummary);
             (penalty.ApprovalHistories ??= []).Add(history);
         }
 

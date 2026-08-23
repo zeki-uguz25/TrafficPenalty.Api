@@ -184,7 +184,7 @@ a {
    App shell: sidebar + topbar (authenticated layout)
    ============================================================ */
 .app-shell {
-    --sidebar-w: 240px;
+    --sidebar-w: 320px;
     --sidebar-w-collapsed: 68px;
     display: flex;
     min-height: 100vh;
@@ -223,8 +223,14 @@ html.sidebar-collapsed-init .app-shell {
 }
 
 .app-sidebar__logo {
-    font-size: 1.3rem;
     flex-shrink: 0;
+    display: inline-flex;
+    color: var(--accent);
+}
+
+.app-sidebar__logo svg {
+    width: 22px;
+    height: 22px;
 }
 
 .app-sidebar__brand-text {
@@ -286,10 +292,16 @@ html.sidebar-collapsed-init .app-shell {
 }
 
 .app-sidebar__icon {
-    font-size: 1.05rem;
     width: 1.4rem;
     flex-shrink: 0;
-    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-sidebar__icon svg {
+    width: 19px;
+    height: 19px;
 }
 
 .app-shell--collapsed .app-sidebar__text {

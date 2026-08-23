@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrafficPenalty.Api.Authorization;
+using TrafficPenalty.Api.Common;
 using TrafficPenalty.Application.Cqrs;
 using TrafficPenalty.Application.Handlers.Penalties.Commands;
 using TrafficPenalty.Application.Handlers.Penalties.Permissions;
 using TrafficPenalty.Application.Handlers.Penalties.Queries;
 using TrafficPenalty.Application.Handlers.Vehicles.Queries;
+using TrafficPenalty.Application.Resources;
 using TrafficPenalty.Domain.Enums;
 
 namespace TrafficPenalty.Api.Controllers;
@@ -81,6 +83,14 @@ public class PenaltiesController : BaseController
 
         if (penalty is null)
             return NotFound();
+
+        if (penalty.Status != PenaltyStatus.YoneticiOnayinda)
+        {
+            TempData[TempDataKeys.ErrorMessage] = string.Format(ApplicationResources.PenaltyCannotBeUpdated, penalty.Status);
+            return IsAjaxRequest
+                ? Json(new { success = false, redirectUrl = Url.Action(nameof(Index)) })
+                : RedirectToAction(nameof(Index));
+        }
 
         var request = new UpdatePenaltyCommandRequest
         {

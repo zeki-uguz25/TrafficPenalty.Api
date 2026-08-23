@@ -70,6 +70,9 @@
   <data name="PenaltyCannotBeApproved" xml:space="preserve">
     <value>A penalty in '{0}' status cannot be approved.</value>
   </data>
+  <data name="PenaltyCannotBeUpdated" xml:space="preserve">
+    <value>A penalty in '{0}' status cannot be edited. Only penalties awaiting Manager Approval, which have not been processed yet, can be edited. Reopen the penalty first to edit it.</value>
+  </data>
   <data name="PenaltyCannotBeRejected" xml:space="preserve">
     <value>A penalty in '{0}' status cannot be rejected.</value>
   </data>

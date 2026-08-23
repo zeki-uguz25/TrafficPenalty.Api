@@ -23,6 +23,7 @@
     var canApproveFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.ApproveFinans);
     var canRejectFinans = Model.Status == PenaltyStatus.FinansOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.RejectFinans);
     var canReopen = (Model.Status == PenaltyStatus.Reddedildi || Model.Status == PenaltyStatus.Tamamlandi) && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Reopen);
+    var canEdit = Model.Status == PenaltyStatus.YoneticiOnayinda && User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Update);
 }
 
 @if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
@@ -31,7 +32,13 @@
 }
 
 <div class="page-header">
-    <h2>@ApplicationResources.PenaltyDetailPageTitle <span class="@BadgeClass(Model.Status)">@GetLabel(Model.Status)</span></h2>
+    <div>
+        <h2>@ApplicationResources.PenaltyDetailPageTitle <span class="@BadgeClass(Model.Status)">@GetLabel(Model.Status)</span></h2>
+    </div>
+    @if (canEdit)
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary" data-modal-url="@Url.Action("Edit", new { id = Model.Id })">@ApplicationResources.EditLink</a>
+    }
 </div>
 
 <dl>
