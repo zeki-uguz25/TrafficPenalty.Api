@@ -28,6 +28,7 @@ public class GetPenaltyDetailQueryResponse
 public class PenaltyApprovalHistoryItem
 {
     public string ActionByUserId { get; set; } = null!;
+    public string ActionByUserName { get; set; } = null!;
     public DateTime ActionDate { get; set; }
     public ApprovalActionType ActionType { get; set; }
     public string? Description { get; set; }
@@ -38,10 +39,12 @@ public class PenaltyApprovalHistoryItem
 public class GetPenaltyDetailQueryHandler : IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>
 {
     private readonly IPenaltyRepository _penaltyRepository;
+    private readonly IUserRoleRepository _userRoleRepository;
 
-    public GetPenaltyDetailQueryHandler(IPenaltyRepository penaltyRepository)
+    public GetPenaltyDetailQueryHandler(IPenaltyRepository penaltyRepository, IUserRoleRepository userRoleRepository)
     {
         _penaltyRepository = penaltyRepository;
+        _userRoleRepository = userRoleRepository;
     }
 
     public async Task<GetPenaltyDetailQueryResponse?> HandleAsync(GetPenaltyDetailQueryRequest request, CancellationToken cancellationToken)
@@ -55,6 +58,11 @@ public class GetPenaltyDetailQueryHandler : IQueryHandler<GetPenaltyDetailQueryR
         if (penalty is null)
             return null;
 
+        var histories = (penalty.ApprovalHistories ?? []).OrderBy(h => h.ActionDate).ToList();
+        var userNames = await _userRoleRepository.GetUserNamesAsync(
+            histories.Select(h => h.ActionByUserId),
+            cancellationToken);
+
         return new GetPenaltyDetailQueryResponse
         {
             Id = penalty.Id,
@@ -66,11 +74,11 @@ public class GetPenaltyDetailQueryHandler : IQueryHandler<GetPenaltyDetailQueryR
             Location = penalty.Location,
             Status = penalty.Status,
             CreatedAt = penalty.CreatedAt,
-            ApprovalHistories = (penalty.ApprovalHistories ?? [])
-                .OrderBy(h => h.ActionDate)
+            ApprovalHistories = histories
                 .Select(h => new PenaltyApprovalHistoryItem
                 {
                     ActionByUserId = h.ActionByUserId,
+                    ActionByUserName = userNames.GetValueOrDefault(h.ActionByUserId, h.ActionByUserId),
                     ActionDate = h.ActionDate,
                     ActionType = h.ActionType,
                     Description = h.Description,

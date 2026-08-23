@@ -5,6 +5,7 @@ public static class PenaltyPermissions
     public const string GetList = "Penalties.GetList";
     public const string GetDetail = "Penalties.GetDetail";
     public const string Create = "Penalties.Create";
+    public const string Update = "Penalties.Update";
 
     public const string ApproveYonetici = "Penalties.Approve.Yonetici";
     public const string RejectYonetici = "Penalties.Reject.Yonetici";

@@ -45,6 +45,16 @@ public static class PenaltyStatusTransitionHelper
         return BuildHistory(penalty.Id, userId, ApprovalActionType.Ret, reason.Trim(), previousStatus, penalty.Status);
     }
 
+    /// <summary>
+    /// Cezanın tutar/tarih/konum/açıklama gibi alanlarında yapılan düzenlemeyi (durum değişikliği
+    /// olmadan) onay geçmişine "Düzenleme" kaydı olarak işler. Hangi alanların değiştiği,
+    /// history kaydının Description'ında eski/yeni değer özeti olarak tutulur.
+    /// </summary>
+    public static PenaltyApprovalHistory Update(Penalty penalty, string userId, string changeSummary)
+    {
+        return BuildHistory(penalty.Id, userId, ApprovalActionType.Duzenleme, changeSummary, penalty.Status, penalty.Status);
+    }
+
     public static PenaltyApprovalHistory Reopen(Penalty penalty, string adminUserId, string reason)
     {
         string.IsNullOrWhiteSpace(reason)

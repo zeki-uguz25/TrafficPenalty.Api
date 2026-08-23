@@ -4,5 +4,6 @@ public enum ApprovalActionType
 {
     Onay = 1,
     Ret = 2,
-    YenidenAcma = 3
+    YenidenAcma = 3,
+    Duzenleme = 4
 }

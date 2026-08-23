@@ -30,8 +30,12 @@
     --shadow-card: 0 1px 2px rgba(18, 24, 31, 0.04), 0 6px 16px -8px rgba(18, 24, 31, 0.12);
     --radius: 10px;
 
-    /* Navbar/footer koyu zeminde her zaman sabit kalır, tema değişse de değişmez. */
-    --nav-bg: #12181f;
+    --sidebar-bg: #ffffff;
+    --sidebar-border: var(--line);
+    --sidebar-text: #12181f;
+    --sidebar-text-soft: #4b5563;
+    --sidebar-text-muted: #9aa3af;
+    --sidebar-hover: var(--accent-wash);
 
     --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
     --scrollbar-thumb: color-mix(in srgb, var(--line) 70%, var(--accent) 30%);
@@ -64,6 +68,13 @@
         --danger-wash: #3a1414;
 
         --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+
+        --sidebar-bg: #12181f;
+        --sidebar-border: rgba(255, 255, 255, 0.08);
+        --sidebar-text: #ffffff;
+        --sidebar-text-soft: rgba(255, 255, 255, 0.72);
+        --sidebar-text-muted: rgba(255, 255, 255, 0.38);
+        --sidebar-hover: rgba(255, 255, 255, 0.06);
     }
 }
 
@@ -92,6 +103,13 @@
     --danger-wash: #3a1414;
 
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -10px rgba(0, 0, 0, 0.5);
+
+    --sidebar-bg: #12181f;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-text: #ffffff;
+    --sidebar-text-soft: rgba(255, 255, 255, 0.72);
+    --sidebar-text-muted: rgba(255, 255, 255, 0.38);
+    --sidebar-hover: rgba(255, 255, 255, 0.06);
 }
 
 /* ============================================================
@@ -179,14 +197,15 @@ html.sidebar-collapsed-init .app-shell {
 .app-sidebar {
     width: var(--sidebar-w);
     flex-shrink: 0;
-    background: var(--nav-bg);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
     display: flex;
     flex-direction: column;
     padding: 1.1rem 0.9rem;
     position: sticky;
     top: 0;
     height: 100vh;
-    transition: width 0.2s ease;
+    transition: width 0.2s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .app-shell--collapsed .app-sidebar {
@@ -199,7 +218,7 @@ html.sidebar-collapsed-init .app-shell {
     align-items: center;
     gap: 0.6rem;
     padding: 0.4rem 0.5rem 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid var(--sidebar-border);
     margin-bottom: 1rem;
 }
 
@@ -209,7 +228,7 @@ html.sidebar-collapsed-init .app-shell {
 }
 
 .app-sidebar__brand-text {
-    color: #fff;
+    color: var(--sidebar-text);
     font-weight: 700;
     font-size: 0.95rem;
     letter-spacing: -0.01em;
@@ -234,7 +253,7 @@ html.sidebar-collapsed-init .app-shell {
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.38);
+    color: var(--sidebar-text-muted);
     padding: 0 0.6rem 0.5rem;
 }
 
@@ -248,7 +267,7 @@ html.sidebar-collapsed-init .app-shell {
     gap: 0.75rem;
     padding: 0.6rem 0.6rem;
     border-radius: 8px;
-    color: rgba(255, 255, 255, 0.72);
+    color: var(--sidebar-text-soft);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
@@ -257,13 +276,13 @@ html.sidebar-collapsed-init .app-shell {
 }
 
 .app-sidebar__link:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    background: var(--sidebar-hover);
+    color: var(--sidebar-text);
 }
 
 .app-sidebar__link.active {
     background: color-mix(in srgb, var(--accent) 30%, transparent);
-    color: #fff;
+    color: var(--sidebar-text);
 }
 
 .app-sidebar__icon {
@@ -277,32 +296,6 @@ html.sidebar-collapsed-init .app-shell {
     display: none;
 }
 
-.app-sidebar__collapse-btn {
-    align-self: flex-start;
-    margin-top: 0.5rem;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: transparent;
-    color: rgba(255, 255, 255, 0.6);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    font-size: 0.9rem;
-    transition: background-color 0.15s ease, color 0.15s ease, transform 0.2s ease;
-}
-
-.app-sidebar__collapse-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-}
-
-.app-shell--collapsed .app-sidebar__collapse-btn span {
-    display: inline-block;
-    transform: rotate(180deg);
-}
-
 .app-main {
     flex: 1;
     min-width: 0;
@@ -313,11 +306,65 @@ html.sidebar-collapsed-init .app-shell {
 .app-topbar {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 1.5rem;
     padding: 0.85rem 1.75rem;
     background: var(--card);
     border-bottom: 1px solid var(--line);
+}
+
+.app-topbar__spacer {
+    flex: 1;
+}
+
+.app-topbar__collapse-btn,
+.app-topbar__theme-btn {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.2s ease;
+}
+
+.app-topbar__collapse-btn:hover,
+.app-topbar__theme-btn:hover {
+    background: var(--accent-wash);
+    color: var(--ink);
+}
+
+.app-shell--collapsed .app-topbar__collapse-btn span {
+    display: inline-block;
+    transform: rotate(180deg);
+}
+
+.app-topbar__theme-icon {
+    display: none;
+    line-height: 1;
+}
+
+/* Sistem/otomatik veya açık temada güneş ikonu görünür; koyu temada ay ikonu görünür. */
+:root:not([data-theme="dark"]) .app-topbar__theme-icon--light {
+    display: inline;
+}
+
+:root[data-theme="dark"] .app-topbar__theme-icon--dark {
+    display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .app-topbar__theme-icon--light {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]):not([data-theme="dark"]) .app-topbar__theme-icon--dark {
+        display: inline;
+    }
 }
 
 .app-content {
@@ -531,6 +578,40 @@ textarea.form-control {
 }
 
 /* ============================================================
+   Decision toggle (Onayla/Reddet seçim butonları)
+   ============================================================ */
+.decision-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.decision-toggle__btn--approve {
+    background: var(--status-done-wash);
+    color: var(--status-done);
+    border-color: color-mix(in srgb, var(--status-done) 45%, transparent);
+}
+
+.decision-toggle__btn--approve:hover {
+    background: var(--status-done);
+    color: #fff;
+}
+
+.decision-toggle__btn--reject {
+    background: var(--danger-wash);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.decision-toggle__btn--reject:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+.decision-toggle__btn.is-active {
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 4px currentColor;
+}
+
+/* ============================================================
    Modal (açılır pencere)
    ============================================================ */
 .modal-overlay {
@@ -602,6 +683,33 @@ textarea.form-control {
 }
 
 /* ============================================================
+   Toast
+   ============================================================ */
+.toast {
+    position: fixed;
+    top: 1.5rem;
+    left: 50%;
+    transform: translate(-50%, -0.5rem);
+    background: var(--card);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0;
+    z-index: 200;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.toast--visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ============================================================
    Action menu (kebab)
    ============================================================ */
 .action-menu {
@@ -632,15 +740,13 @@ textarea.form-control {
 
 .action-menu__panel {
     display: none;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 4px);
+    position: fixed;
     min-width: 150px;
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow-card);
-    z-index: 20;
+    z-index: 120;
     padding: 0.35rem;
 }
 

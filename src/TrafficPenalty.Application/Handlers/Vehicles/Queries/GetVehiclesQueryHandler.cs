@@ -18,6 +18,7 @@ public class GetVehiclesQueryResponse
     public VehicleType VehicleType { get; set; }
     public string Brand { get; set; } = null!;
     public string Model { get; set; } = null!;
+    public bool HasPenalties { get; set; }
 }
 
 public class GetVehiclesQueryHandler : IQueryHandler<GetVehiclesQueryRequest, PageResult<GetVehiclesQueryResponse>>
@@ -47,7 +48,8 @@ public class GetVehiclesQueryHandler : IQueryHandler<GetVehiclesQueryRequest, Pa
                 PlateNumber = v.PlateNumber,
                 VehicleType = v.VehicleType,
                 Brand = v.Brand,
-                Model = v.Model
+                Model = v.Model,
+                HasPenalties = v.Penalties != null && v.Penalties.Any()
             })
             .ToPageResultAsync(request, cancellationToken);
     }

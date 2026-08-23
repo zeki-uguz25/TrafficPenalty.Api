@@ -79,6 +79,18 @@
   <data name="PlateNumberAlreadyExists" xml:space="preserve">
     <value>A vehicle with this plate number is already registered.</value>
   </data>
+  <data name="PenaltyChangeAmount" xml:space="preserve">
+    <value>Amount: {0} → {1}</value>
+  </data>
+  <data name="PenaltyChangeDate" xml:space="preserve">
+    <value>Penalty Date: {0} → {1}</value>
+  </data>
+  <data name="PenaltyChangeLocation" xml:space="preserve">
+    <value>Location: {0} → {1}</value>
+  </data>
+  <data name="PenaltyChangeDescription" xml:space="preserve">
+    <value>Description updated</value>
+  </data>
   <data name="PlateNumberAlreadyExistsForAnotherVehicle" xml:space="preserve">
     <value>Another vehicle with this plate number is already registered.</value>
   </data>
@@ -110,6 +122,12 @@
   <!-- General / Layout -->
   <data name="AppTitle" xml:space="preserve">
     <value>Traffic Penalty Management Module</value>
+  </data>
+  <data name="ToggleThemeLabel" xml:space="preserve">
+    <value>Toggle theme</value>
+  </data>
+  <data name="ToggleSidebarLabel" xml:space="preserve">
+    <value>Toggle sidebar</value>
   </data>
   <data name="NavVehicles" xml:space="preserve">
     <value>Vehicles</value>
@@ -233,6 +251,9 @@
   <data name="CreatePenaltyPageTitle" xml:space="preserve">
     <value>New Penalty</value>
   </data>
+  <data name="EditPenaltyPageTitle" xml:space="preserve">
+    <value>Edit Penalty</value>
+  </data>
   <data name="PenaltyDetailPageTitle" xml:space="preserve">
     <value>Penalty Details</value>
   </data>
@@ -244,6 +265,9 @@
   </data>
   <data name="StatusLabel" xml:space="preserve">
     <value>Status</value>
+  </data>
+  <data name="PenaltyStatusCompletedLabel" xml:space="preserve">
+    <value>Approved</value>
   </data>
   <data name="NoPenaltiesMessage" xml:space="preserve">
     <value>No penalties registered yet.</value>
@@ -301,6 +325,9 @@
   </data>
   <data name="ActionLabel" xml:space="preserve">
     <value>Action</value>
+  </data>
+  <data name="ActionByUserLabel" xml:space="preserve">
+    <value>User</value>
   </data>
   <data name="PreviousStatusLabel" xml:space="preserve">
     <value>Previous Status</value>

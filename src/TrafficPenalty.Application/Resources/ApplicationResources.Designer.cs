@@ -71,6 +71,14 @@ namespace TrafficPenalty.Application.Resources
 
         public static string PlateNumberAlreadyExists => ResourceManager.GetString("PlateNumberAlreadyExists", resourceCulture)!;
 
+        public static string PenaltyChangeAmount => ResourceManager.GetString("PenaltyChangeAmount", resourceCulture)!;
+
+        public static string PenaltyChangeDate => ResourceManager.GetString("PenaltyChangeDate", resourceCulture)!;
+
+        public static string PenaltyChangeLocation => ResourceManager.GetString("PenaltyChangeLocation", resourceCulture)!;
+
+        public static string PenaltyChangeDescription => ResourceManager.GetString("PenaltyChangeDescription", resourceCulture)!;
+
         public static string PlateNumberAlreadyExistsForAnotherVehicle => ResourceManager.GetString("PlateNumberAlreadyExistsForAnotherVehicle", resourceCulture)!;
 
         public static string VehicleNotFound => ResourceManager.GetString("VehicleNotFound", resourceCulture)!;
@@ -91,6 +99,10 @@ namespace TrafficPenalty.Application.Resources
 
         // Genel / Layout
         public static string AppTitle => ResourceManager.GetString("AppTitle", resourceCulture)!;
+
+        public static string ToggleThemeLabel => ResourceManager.GetString("ToggleThemeLabel", resourceCulture)!;
+
+        public static string ToggleSidebarLabel => ResourceManager.GetString("ToggleSidebarLabel", resourceCulture)!;
 
         public static string NavVehicles => ResourceManager.GetString("NavVehicles", resourceCulture)!;
 
@@ -172,6 +184,8 @@ namespace TrafficPenalty.Application.Resources
 
         public static string CreatePenaltyPageTitle => ResourceManager.GetString("CreatePenaltyPageTitle", resourceCulture)!;
 
+        public static string EditPenaltyPageTitle => ResourceManager.GetString("EditPenaltyPageTitle", resourceCulture)!;
+
         public static string PenaltyDetailPageTitle => ResourceManager.GetString("PenaltyDetailPageTitle", resourceCulture)!;
 
         public static string AmountLabel => ResourceManager.GetString("AmountLabel", resourceCulture)!;
@@ -179,6 +193,8 @@ namespace TrafficPenalty.Application.Resources
         public static string PenaltyDateLabel => ResourceManager.GetString("PenaltyDateLabel", resourceCulture)!;
 
         public static string StatusLabel => ResourceManager.GetString("StatusLabel", resourceCulture)!;
+
+        public static string PenaltyStatusCompletedLabel => ResourceManager.GetString("PenaltyStatusCompletedLabel", resourceCulture)!;
 
         public static string NoPenaltiesMessage => ResourceManager.GetString("NoPenaltiesMessage", resourceCulture)!;
 
@@ -217,6 +233,8 @@ namespace TrafficPenalty.Application.Resources
         public static string DateLabel => ResourceManager.GetString("DateLabel", resourceCulture)!;
 
         public static string ActionLabel => ResourceManager.GetString("ActionLabel", resourceCulture)!;
+
+        public static string ActionByUserLabel => ResourceManager.GetString("ActionByUserLabel", resourceCulture)!;
 
         public static string PreviousStatusLabel => ResourceManager.GetString("PreviousStatusLabel", resourceCulture)!;
 

@@ -35,13 +35,16 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddScoped<ICommandHandler<CreateVehicleCommandRequest, int>, CreateVehicleCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateVehicleCommandRequest, bool>, UpdateVehicleCommandHandler>();
+        services.AddScoped<ICommandHandler<DeleteVehicleCommandRequest, bool>, DeleteVehicleCommandHandler>();
         services.AddScoped<IQueryHandler<GetVehiclesQueryRequest, PageResult<GetVehiclesQueryResponse>>, GetVehiclesQueryHandler>();
         services.AddScoped<IQueryHandler<GetVehicleDetailQueryRequest, GetVehicleDetailQueryResponse?>, GetVehicleDetailQueryHandler>();
 
         services.AddScoped<ICommandHandler<CreatePenaltyCommandRequest, int>, CreatePenaltyCommandHandler>();
+        services.AddScoped<ICommandHandler<UpdatePenaltyCommandRequest, bool>, UpdatePenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<ApprovePenaltyCommandRequest, bool>, ApprovePenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<RejectPenaltyCommandRequest, bool>, RejectPenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<ReopenPenaltyCommandRequest, bool>, ReopenPenaltyCommandHandler>();
+        services.AddScoped<ICommandHandler<DeletePenaltyCommandRequest, bool>, DeletePenaltyCommandHandler>();
         services.AddScoped<IQueryHandler<GetPenaltiesQueryRequest, PageResult<GetPenaltiesQueryResponse>>, GetPenaltiesQueryHandler>();
         services.AddScoped<IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>, GetPenaltyDetailQueryHandler>();
 

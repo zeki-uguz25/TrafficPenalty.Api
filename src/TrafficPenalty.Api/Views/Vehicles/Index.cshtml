@@ -72,6 +72,7 @@
                             CanEdit = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update),
                             CanDelete = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Delete),
                             DeleteConfirmMessage = ApplicationResources.ConfirmDeleteVehicle,
+                            DeleteBlockedMessage = vehicle.HasPenalties ? ApplicationResources.VehicleHasPenaltiesCannotDelete : null,
                             DetailsIsModal = true,
                             EditIsModal = true
                         })" />

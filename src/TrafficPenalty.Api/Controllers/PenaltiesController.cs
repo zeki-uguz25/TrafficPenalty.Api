@@ -73,6 +73,42 @@ public class PenaltiesController : BaseController
             cancellationToken);
     }
 
+    [Permission(PenaltyPermissions.Update)]
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id, CancellationToken cancellationToken)
+    {
+        var penalty = await _sender.SendAsync(new GetPenaltyDetailQueryRequest { Id = id }, cancellationToken);
+
+        if (penalty is null)
+            return NotFound();
+
+        var request = new UpdatePenaltyCommandRequest
+        {
+            Id = penalty.Id,
+            Amount = penalty.Amount,
+            PenaltyDate = penalty.PenaltyDate,
+            Description = penalty.Description,
+            Location = penalty.Location
+        };
+
+        return IsAjaxRequest ? PartialView("_EditForm", request) : View(request);
+    }
+
+    [Permission(PenaltyPermissions.Update)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Edit(UpdatePenaltyCommandRequest request, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandAsync<bool>(
+            request,
+            _sender,
+            onSuccess: () => IsAjaxRequest
+                ? Json(new { success = true, redirectUrl = Url.Action(nameof(Index)) })
+                : RedirectToAction(nameof(Index)),
+            onValidationError: () => IsAjaxRequest ? PartialView("_EditForm", request) : View(request),
+            cancellationToken);
+    }
+
     [Permission(PenaltyPermissions.ApproveYonetici, PenaltyPermissions.ApproveFinans)]
     [HttpPost]
     [ValidateAntiForgeryToken]

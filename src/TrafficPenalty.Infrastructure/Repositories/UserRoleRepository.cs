@@ -22,4 +22,13 @@ public class UserRoleRepository : IUserRoleRepository
             .Distinct()
             .ToListAsync(cancellationToken);
     }
+
+    public async Task<Dictionary<string, string>> GetUserNamesAsync(IEnumerable<string> userIds, CancellationToken cancellationToken)
+    {
+        var ids = userIds.Distinct().ToList();
+
+        return await _dbContext.Users
+            .Where(u => ids.Contains(u.Id))
+            .ToDictionaryAsync(u => u.Id, u => u.UserName ?? u.Email ?? u.Id, cancellationToken);
+    }
 }

@@ -109,7 +109,7 @@ public class ClaimSeeder
             {
                 user = new User
                 {
-                    UserName = item.Email,
+                    UserName = item.UserName,
                     Email = item.Email,
                     EmailConfirmed = true,
                     FirstName = item.FirstName,
@@ -122,6 +122,10 @@ public class ClaimSeeder
                     var errors = string.Join(", ", result.Errors.Select(e => e.Description));
                     throw new InvalidOperationException(string.Format(ApplicationResources.UserCreationFailed, item.Email, errors));
                 }
+            }
+            else if (user.UserName != item.UserName)
+            {
+                await _userManager.SetUserNameAsync(user, item.UserName);
             }
 
             var role = await _dbContext.Roles.FirstOrDefaultAsync(r => r.Code == item.RoleCode);
@@ -151,6 +155,7 @@ public class SeedRoleModel
 public class SeedUserModel
 {
     public string Email { get; set; } = null!;
+    public string UserName { get; set; } = null!;
     public string FirstName { get; set; } = null!;
     public string LastName { get; set; } = null!;
     public string Password { get; set; } = null!;

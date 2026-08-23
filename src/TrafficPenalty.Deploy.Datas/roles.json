@@ -11,6 +11,7 @@
       "Penalties.GetList",
       "Penalties.GetDetail",
       "Penalties.Create",
+      "Penalties.Update",
       "Penalties.Approve.Yonetici",
       "Penalties.Reject.Yonetici",
       "Penalties.Approve.Finans",
@@ -49,7 +50,8 @@
       "Vehicles.Update",
       "Penalties.GetList",
       "Penalties.GetDetail",
-      "Penalties.Create"
+      "Penalties.Create",
+      "Penalties.Update"
     ]
   }
 ]

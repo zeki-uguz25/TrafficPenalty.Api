@@ -1,5 +1,6 @@
 @model TrafficPenalty.Application.Common.Paging.PageResult<TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltiesQueryResponse>
 @using TrafficPenalty.Api.Common
+@using static TrafficPenalty.Api.Common.PenaltyStatusDisplay
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Penalties.Permissions
 @using TrafficPenalty.Application.Resources
@@ -38,7 +39,7 @@
         <option value="">@ApplicationResources.AllStatusesOption</option>
         @foreach (var s in Enum.GetValues<PenaltyStatus>())
         {
-            <option value="@s" selected="@(currentStatus == s.ToString())">@s</option>
+            <option value="@s" selected="@(currentStatus == s.ToString())">@GetLabel(s)</option>
         }
     </select>
     <a asp-action="Index" class="btn btn-link">@ApplicationResources.ClearFilterButton</a>
@@ -73,12 +74,15 @@
                     <td>@penalty.VehiclePlateNumber</td>
                     <td class="amount">@penalty.Amount.ToString("N2") ₺</td>
                     <td>@penalty.PenaltyDate.ToString("dd.MM.yyyy")</td>
-                    <td><span class="@BadgeClass(penalty.Status)">@penalty.Status</span></td>
+                    <td><span class="@BadgeClass(penalty.Status)">@GetLabel(penalty.Status)</span></td>
                     <td>
                         <partial name="_ActionMenu" model="@(new ActionMenuViewModel
                         {
                             Id = penalty.Id,
                             Controller = "Penalties",
+                            EditAction = "Edit",
+                            CanEdit = User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Update),
+                            EditIsModal = true,
                             CanDelete = User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Delete),
                             DeleteConfirmMessage = ApplicationResources.ConfirmDeletePenalty
                         })" />

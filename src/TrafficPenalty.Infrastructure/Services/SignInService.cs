@@ -39,7 +39,7 @@ public class SignInService : ISignInService
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, user.Id),
-            new(ClaimTypes.Name, $"{user.FirstName} {user.LastName}".Trim()),
+            new(ClaimTypes.Name, user.UserName ?? $"{user.FirstName} {user.LastName}".Trim()),
             new(ClaimTypes.Email, user.Email ?? string.Empty)
         };
         claims.AddRange(permissionCodes.Select(code => new Claim(PermissionClaimTypes.Permission, code)));

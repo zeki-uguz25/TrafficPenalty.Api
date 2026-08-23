@@ -14,4 +14,5 @@ public class ActionMenuViewModel
     public bool EditIsModal { get; set; }
     public bool CanDelete { get; set; }
     public string DeleteConfirmMessage { get; set; } = null!;
+    public string? DeleteBlockedMessage { get; set; }
 }

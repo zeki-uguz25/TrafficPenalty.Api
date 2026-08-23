@@ -23,6 +23,11 @@
             if (localStorage.getItem("sidebar-collapsed") === "1") {
                 document.documentElement.classList.add("sidebar-collapsed-init");
             }
+
+            var theme = localStorage.getItem("theme");
+            if (theme === "light" || theme === "dark") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
         })();
     </script>
 </head>
@@ -50,13 +55,18 @@
                     <span class="app-sidebar__text">@ApplicationResources.NavPenalties</span>
                 </a>
             </nav>
-            <button type="button" class="app-sidebar__collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar">
-                <span aria-hidden="true">«</span>
-            </button>
         </aside>
 
         <div class="app-main">
             <header class="app-topbar">
+                <button type="button" class="app-topbar__collapse-btn" id="sidebar-collapse-btn" aria-label="@ApplicationResources.ToggleSidebarLabel">
+                    <span aria-hidden="true">«</span>
+                </button>
+                <div class="app-topbar__spacer"></div>
+                <button type="button" class="app-topbar__theme-btn" id="theme-toggle-btn" aria-label="@ApplicationResources.ToggleThemeLabel">
+                    <span class="app-topbar__theme-icon app-topbar__theme-icon--light" aria-hidden="true">☀</span>
+                    <span class="app-topbar__theme-icon app-topbar__theme-icon--dark" aria-hidden="true">☾</span>
+                </button>
                 <div class="language-switcher">
                     <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="tr" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">TR</a>
                     <span>|</span>
@@ -92,9 +102,11 @@ else
     </div>
 
     <script src="~/js/sidebar.js" asp-append-version="true"></script>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <script src="~/js/filter-autosubmit.js" asp-append-version="true"></script>
     <script src="~/js/action-menu.js" asp-append-version="true"></script>
     <script src="~/js/modal.js" asp-append-version="true"></script>
+    <script src="~/js/decision-toggle.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,5 +1,6 @@
 @model TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltyDetailQueryResponse
 @using TrafficPenalty.Api.Common
+@using static TrafficPenalty.Api.Common.PenaltyStatusDisplay
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Penalties.Permissions
 @using TrafficPenalty.Application.Resources
@@ -30,7 +31,7 @@
 }
 
 <div class="page-header">
-    <h2>@ApplicationResources.PenaltyDetailPageTitle <span class="@BadgeClass(Model.Status)">@Model.Status</span></h2>
+    <h2>@ApplicationResources.PenaltyDetailPageTitle <span class="@BadgeClass(Model.Status)">@GetLabel(Model.Status)</span></h2>
 </div>
 
 <dl>
@@ -56,9 +57,28 @@
     <dd>@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
 </dl>
 
-@if (canApproveYonetici || canApproveFinans)
+@{
+    var canApprove = canApproveYonetici || canApproveFinans;
+    var canReject = canRejectYonetici || canRejectFinans;
+}
+
+@if (canApprove || canReject)
 {
-    <form asp-action="Approve" method="post" class="mb-3">
+    <div class="decision-toggle mb-3" role="tablist">
+        @if (canApprove)
+        {
+            <button type="button" class="btn decision-toggle__btn decision-toggle__btn--approve" data-decision-target="approve-form">@ApplicationResources.ApproveButton</button>
+        }
+        @if (canReject)
+        {
+            <button type="button" class="btn decision-toggle__btn decision-toggle__btn--reject" data-decision-target="reject-form">@ApplicationResources.RejectButton</button>
+        }
+    </div>
+}
+
+@if (canApprove)
+{
+    <form asp-action="Approve" method="post" class="mb-3 decision-form" id="approve-form" hidden>
         <input type="hidden" name="PenaltyId" value="@Model.Id" />
         <div class="mb-3">
             <label class="form-label">@ApplicationResources.ApproveDescriptionOptionalLabel</label>
@@ -68,9 +88,9 @@
     </form>
 }
 
-@if (canRejectYonetici || canRejectFinans)
+@if (canReject)
 {
-    <form asp-action="Reject" method="post" class="mb-3">
+    <form asp-action="Reject" method="post" class="mb-3 decision-form" id="reject-form" hidden>
         <input type="hidden" name="PenaltyId" value="@Model.Id" />
         <div class="mb-3">
             <label class="form-label">@ApplicationResources.RejectReasonLabel</label>
@@ -99,6 +119,7 @@
             <tr>
                 <th>@ApplicationResources.DateLabel</th>
                 <th>@ApplicationResources.ActionLabel</th>
+                <th>@ApplicationResources.ActionByUserLabel</th>
                 <th>@ApplicationResources.PreviousStatusLabel</th>
                 <th>@ApplicationResources.NewStatusLabel</th>
                 <th>@ApplicationResources.DescriptionOnlyLabel</th>
@@ -110,15 +131,16 @@
                 <tr>
                     <td>@history.ActionDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                     <td>@history.ActionType</td>
-                    <td>@history.PreviousStatus</td>
-                    <td>@history.NewStatus</td>
+                    <td>@history.ActionByUserName</td>
+                    <td>@GetLabel(history.PreviousStatus)</td>
+                    <td>@GetLabel(history.NewStatus)</td>
                     <td>@history.Description</td>
                 </tr>
             }
             @if (Model.ApprovalHistories.Count == 0)
             {
                 <tr>
-                    <td colspan="5">@ApplicationResources.NoApprovalHistoryMessage</td>
+                    <td colspan="6">@ApplicationResources.NoApprovalHistoryMessage</td>
                 </tr>
             }
         </tbody>

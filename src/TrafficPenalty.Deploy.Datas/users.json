@@ -1,6 +1,7 @@
 [
   {
     "Email": "admin@trafficpenalty.local",
+    "UserName": "admin",
     "FirstName": "Admin",
     "LastName": "Kullanıcı",
     "Password": "Password1!",
@@ -8,6 +9,7 @@
   },
   {
     "Email": "yonetici@trafficpenalty.local",
+    "UserName": "yonetici",
     "FirstName": "Yönetici",
     "LastName": "Kullanıcı",
     "Password": "Password1!",
@@ -15,6 +17,7 @@
   },
   {
     "Email": "finans@trafficpenalty.local",
+    "UserName": "finans",
     "FirstName": "Finans",
     "LastName": "Kullanıcı",
     "Password": "Password1!",
@@ -22,9 +25,11 @@
   },
   {
     "Email": "gorevli@trafficpenalty.local",
+    "UserName": "gorevli",
     "FirstName": "Görevli",
     "LastName": "Kullanıcı",
     "Password": "Password1!",
     "RoleCode": "Gorevli"
   }
 ]
+ 

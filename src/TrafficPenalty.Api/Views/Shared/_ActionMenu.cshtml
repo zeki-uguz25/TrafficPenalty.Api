@@ -6,20 +6,39 @@
         <span aria-hidden="true">&#8942;</span>
     </button>
     <div class="action-menu__panel" role="menu">
-        <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.DetailsAction" asp-route-id="@Model.Id"
-           data-modal-url="@(Model.DetailsIsModal ? Url.Action(Model.DetailsAction, Model.Controller, new { id = Model.Id }) : null)">
-            @ApplicationResources.ViewLink
-        </a>
+        @if (Model.DetailsIsModal)
+        {
+            <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.DetailsAction" asp-route-id="@Model.Id"
+               data-modal-url="@Url.Action(Model.DetailsAction, Model.Controller, new { id = Model.Id })">
+                @ApplicationResources.ViewLink
+            </a>
+        }
+        else
+        {
+            <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.DetailsAction" asp-route-id="@Model.Id">
+                @ApplicationResources.ViewLink
+            </a>
+        }
         @if (Model.CanEdit && Model.EditAction is not null)
         {
-            <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.EditAction" asp-route-id="@Model.Id"
-               data-modal-url="@(Model.EditIsModal ? Url.Action(Model.EditAction, Model.Controller, new { id = Model.Id }) : null)">
-                @ApplicationResources.EditLink
-            </a>
+            if (Model.EditIsModal)
+            {
+                <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.EditAction" asp-route-id="@Model.Id"
+                   data-modal-url="@Url.Action(Model.EditAction, Model.Controller, new { id = Model.Id })">
+                    @ApplicationResources.EditLink
+                </a>
+            }
+            else
+            {
+                <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.EditAction" asp-route-id="@Model.Id">
+                    @ApplicationResources.EditLink
+                </a>
+            }
         }
         @if (Model.CanDelete)
         {
-            <form asp-controller="@Model.Controller" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="action-menu__delete-form" data-confirm="@Model.DeleteConfirmMessage">
+            <form asp-controller="@Model.Controller" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="action-menu__delete-form"
+                  data-confirm="@Model.DeleteConfirmMessage" data-blocked-message="@Model.DeleteBlockedMessage">
                 @Html.AntiForgeryToken()
                 <button type="submit" role="menuitem" class="action-menu__item action-menu__item--danger">
                     @ApplicationResources.DeleteLink
