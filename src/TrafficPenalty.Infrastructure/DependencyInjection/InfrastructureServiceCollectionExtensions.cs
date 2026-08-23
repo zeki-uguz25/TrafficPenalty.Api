@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using TrafficPenalty.Application.Abstractions.Repositories;
 using TrafficPenalty.Application.Abstractions.Services;
+using TrafficPenalty.Application.Common.Paging;
 using TrafficPenalty.Application.Cqrs;
 using TrafficPenalty.Application.Handlers.Auths.Commands;
 using TrafficPenalty.Application.Handlers.Auths.Queries;
@@ -34,14 +35,14 @@ public static class InfrastructureServiceCollectionExtensions
 
         services.AddScoped<ICommandHandler<CreateVehicleCommandRequest, int>, CreateVehicleCommandHandler>();
         services.AddScoped<ICommandHandler<UpdateVehicleCommandRequest, bool>, UpdateVehicleCommandHandler>();
-        services.AddScoped<IQueryHandler<GetVehiclesQueryRequest, List<GetVehiclesQueryResponse>>, GetVehiclesQueryHandler>();
+        services.AddScoped<IQueryHandler<GetVehiclesQueryRequest, PageResult<GetVehiclesQueryResponse>>, GetVehiclesQueryHandler>();
         services.AddScoped<IQueryHandler<GetVehicleDetailQueryRequest, GetVehicleDetailQueryResponse?>, GetVehicleDetailQueryHandler>();
 
         services.AddScoped<ICommandHandler<CreatePenaltyCommandRequest, int>, CreatePenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<ApprovePenaltyCommandRequest, bool>, ApprovePenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<RejectPenaltyCommandRequest, bool>, RejectPenaltyCommandHandler>();
         services.AddScoped<ICommandHandler<ReopenPenaltyCommandRequest, bool>, ReopenPenaltyCommandHandler>();
-        services.AddScoped<IQueryHandler<GetPenaltiesQueryRequest, List<GetPenaltiesQueryResponse>>, GetPenaltiesQueryHandler>();
+        services.AddScoped<IQueryHandler<GetPenaltiesQueryRequest, PageResult<GetPenaltiesQueryResponse>>, GetPenaltiesQueryHandler>();
         services.AddScoped<IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>, GetPenaltyDetailQueryHandler>();
 
         services.AddScoped<IQueryHandler<GetDashboardSummaryQueryRequest, GetDashboardSummaryQueryResponse>, GetDashboardSummaryQueryHandler>();

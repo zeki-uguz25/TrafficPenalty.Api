@@ -25,4 +25,6 @@ public class VehicleRepository : IVehicleRepository
     public void Add(Vehicle vehicle) => _dbContext.Vehicles.Add(vehicle);
 
     public void Update(Vehicle vehicle) => _dbContext.Vehicles.Update(vehicle);
+
+    public void Remove(Vehicle vehicle) => _dbContext.Vehicles.Remove(vehicle);
 }

@@ -9,4 +9,5 @@ public interface IVehicleRepository
     Task<bool> PlateNumberExistsAsync(string plateNumber, int? excludeId, CancellationToken cancellationToken);
     void Add(Vehicle vehicle);
     void Update(Vehicle vehicle);
+    void Remove(Vehicle vehicle);
 }

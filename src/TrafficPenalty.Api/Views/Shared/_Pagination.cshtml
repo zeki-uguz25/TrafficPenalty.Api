@@ -1,0 +1,36 @@
+@using TrafficPenalty.Application.Common.Paging
+@model IPageResultViewModel
+
+@{
+    if (Model.TotalPages <= 1)
+    {
+        return;
+    }
+
+    var routeData = ViewContext.HttpContext.Request.Query.ToDictionary(q => q.Key, q => (string?)q.Value.ToString());
+}
+
+<nav class="pagination" aria-label="Pagination">
+    <a class="pagination__link @(Model.HasPreviousPage ? "" : "pagination__link--disabled")"
+       asp-all-route-data="@MergeRoute(routeData, Model.CurrentPage - 1)">‹</a>
+
+    @for (var i = 1; i <= Model.TotalPages; i++)
+    {
+        <a class="pagination__link @(i == Model.CurrentPage ? "pagination__link--active" : "")"
+           asp-all-route-data="@MergeRoute(routeData, i)">@i</a>
+    }
+
+    <a class="pagination__link @(Model.HasNextPage ? "" : "pagination__link--disabled")"
+       asp-all-route-data="@MergeRoute(routeData, Model.CurrentPage + 1)">›</a>
+</nav>
+
+@functions {
+    Dictionary<string, string?> MergeRoute(Dictionary<string, string?> current, int pageIndex)
+    {
+        var merged = new Dictionary<string, string?>(current)
+        {
+            ["pageIndex"] = pageIndex.ToString()
+        };
+        return merged;
+    }
+}

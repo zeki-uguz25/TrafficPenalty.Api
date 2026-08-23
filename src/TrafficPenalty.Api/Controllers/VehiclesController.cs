@@ -5,6 +5,7 @@ using TrafficPenalty.Application.Cqrs;
 using TrafficPenalty.Application.Handlers.Vehicles.Commands;
 using TrafficPenalty.Application.Handlers.Vehicles.Permissions;
 using TrafficPenalty.Application.Handlers.Vehicles.Queries;
+using TrafficPenalty.Domain.Enums;
 
 namespace TrafficPenalty.Api.Controllers;
 
@@ -18,9 +19,17 @@ public class VehiclesController : BaseController
         _sender = sender;
     }
 
-    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(string? plateNumber, VehicleType? vehicleType, int pageIndex, CancellationToken cancellationToken)
     {
-        var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest(), cancellationToken);
+        var vehicles = await _sender.SendAsync(
+            new GetVehiclesQueryRequest
+            {
+                PlateNumber = plateNumber,
+                VehicleType = vehicleType,
+                PageIndex = pageIndex < 1 ? 1 : pageIndex
+            },
+            cancellationToken);
+
         return View(vehicles);
     }
 
@@ -85,6 +94,18 @@ public class VehiclesController : BaseController
             _sender,
             onSuccess: () => RedirectToAction(nameof(Index)),
             onValidationError: () => View(request),
+            cancellationToken);
+    }
+
+    [Permission(VehiclePermissions.Delete)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandWithRedirectAsync<bool>(
+            new DeleteVehicleCommandRequest { Id = id },
+            _sender,
+            onResult: () => RedirectToAction(nameof(Index)),
             cancellationToken);
     }
 }

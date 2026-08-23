@@ -7,6 +7,7 @@
       "Vehicles.GetDetail",
       "Vehicles.Create",
       "Vehicles.Update",
+      "Vehicles.Delete",
       "Penalties.GetList",
       "Penalties.GetDetail",
       "Penalties.Create",
@@ -14,7 +15,8 @@
       "Penalties.Reject.Yonetici",
       "Penalties.Approve.Finans",
       "Penalties.Reject.Finans",
-      "Penalties.Reopen"
+      "Penalties.Reopen",
+      "Penalties.Delete"
     ]
   },
   {

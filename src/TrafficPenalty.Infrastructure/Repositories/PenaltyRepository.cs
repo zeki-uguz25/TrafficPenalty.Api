@@ -24,7 +24,12 @@ public class PenaltyRepository : IPenaltyRepository
             .Include(p => p.ApprovalHistories)
             .FirstOrDefaultAsync(p => p.Id == id, cancellationToken);
 
+    public Task<bool> ExistsByVehicleIdAsync(int vehicleId, CancellationToken cancellationToken) =>
+        _dbContext.Penalties.AnyAsync(p => p.VehicleId == vehicleId, cancellationToken);
+
     public void Add(Penalty penalty) => _dbContext.Penalties.Add(penalty);
 
     public void Update(Penalty penalty) => _dbContext.Penalties.Update(penalty);
+
+    public void Remove(Penalty penalty) => _dbContext.Penalties.Remove(penalty);
 }

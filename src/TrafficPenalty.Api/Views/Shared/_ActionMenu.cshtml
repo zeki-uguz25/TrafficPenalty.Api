@@ -1,0 +1,28 @@
+@model TrafficPenalty.Api.Common.ActionMenuViewModel
+@using TrafficPenalty.Application.Resources
+
+<div class="action-menu">
+    <button type="button" class="action-menu__trigger" aria-haspopup="true" aria-expanded="false" aria-label="@ApplicationResources.ActionsMenuLabel">
+        <span aria-hidden="true">&#8942;</span>
+    </button>
+    <div class="action-menu__panel" role="menu">
+        <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.DetailsAction" asp-route-id="@Model.Id">
+            @ApplicationResources.ViewLink
+        </a>
+        @if (Model.CanEdit && Model.EditAction is not null)
+        {
+            <a role="menuitem" class="action-menu__item" asp-controller="@Model.Controller" asp-action="@Model.EditAction" asp-route-id="@Model.Id">
+                @ApplicationResources.EditLink
+            </a>
+        }
+        @if (Model.CanDelete)
+        {
+            <form asp-controller="@Model.Controller" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="action-menu__delete-form" data-confirm="@Model.DeleteConfirmMessage">
+                @Html.AntiForgeryToken()
+                <button type="submit" role="menuitem" class="action-menu__item action-menu__item--danger">
+                    @ApplicationResources.DeleteLink
+                </button>
+            </form>
+        }
+    </div>
+</div>

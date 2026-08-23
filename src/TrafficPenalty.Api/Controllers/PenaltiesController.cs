@@ -20,9 +20,17 @@ public class PenaltiesController : BaseController
         _sender = sender;
     }
 
-    public async Task<IActionResult> Index(PenaltyStatus? status, CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(PenaltyStatus? status, string? plateNumber, int pageIndex, CancellationToken cancellationToken)
     {
-        var penalties = await _sender.SendAsync(new GetPenaltiesQueryRequest { Status = status }, cancellationToken);
+        var penalties = await _sender.SendAsync(
+            new GetPenaltiesQueryRequest
+            {
+                Status = status,
+                PlateNumber = plateNumber,
+                PageIndex = pageIndex < 1 ? 1 : pageIndex
+            },
+            cancellationToken);
+
         return View(penalties);
     }
 
@@ -40,8 +48,8 @@ public class PenaltiesController : BaseController
     [HttpGet]
     public async Task<IActionResult> Create(CancellationToken cancellationToken)
     {
-        var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest(), cancellationToken);
-        ViewBag.Vehicles = vehicles;
+        var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest { PageSize = int.MaxValue }, cancellationToken);
+        ViewBag.Vehicles = vehicles.Items;
         return View();
     }
 
@@ -56,8 +64,8 @@ public class PenaltiesController : BaseController
             onSuccess: () => RedirectToAction(nameof(Index)),
             onValidationError: async () =>
             {
-                var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest(), cancellationToken);
-                ViewBag.Vehicles = vehicles;
+                var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest { PageSize = int.MaxValue }, cancellationToken);
+                ViewBag.Vehicles = vehicles.Items;
                 return View(request);
             },
             cancellationToken);
@@ -96,6 +104,18 @@ public class PenaltiesController : BaseController
             request,
             _sender,
             onResult: () => RedirectToAction(nameof(Details), new { id = request.PenaltyId }),
+            cancellationToken);
+    }
+
+    [Permission(PenaltyPermissions.Delete)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+    {
+        return ExecuteCommandWithRedirectAsync<bool>(
+            new DeletePenaltyCommandRequest { Id = id },
+            _sender,
+            onResult: () => RedirectToAction(nameof(Index)),
             cancellationToken);
     }
 }

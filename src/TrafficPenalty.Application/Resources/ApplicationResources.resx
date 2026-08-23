@@ -88,6 +88,9 @@
   <data name="PenaltyNotFound" xml:space="preserve">
     <value>Ceza kaydı bulunamadı.</value>
   </data>
+  <data name="VehicleHasPenaltiesCannotDelete" xml:space="preserve">
+    <value>Bu araca ait ceza kayıtları olduğu için silinemez.</value>
+  </data>
   <data name="PenaltyDateCannotBeInFuture" xml:space="preserve">
     <value>Ceza tarihi gelecekte bir tarih olamaz.</value>
   </data>
@@ -162,6 +165,21 @@
   </data>
   <data name="EditLink" xml:space="preserve">
     <value>Düzenle</value>
+  </data>
+  <data name="ViewLink" xml:space="preserve">
+    <value>Görüntüle</value>
+  </data>
+  <data name="DeleteLink" xml:space="preserve">
+    <value>Sil</value>
+  </data>
+  <data name="ActionsMenuLabel" xml:space="preserve">
+    <value>İşlemler</value>
+  </data>
+  <data name="ConfirmDeleteVehicle" xml:space="preserve">
+    <value>Bu aracı silmek istediğinizden emin misiniz?</value>
+  </data>
+  <data name="ConfirmDeletePenalty" xml:space="preserve">
+    <value>Bu cezayı silmek istediğinizden emin misiniz?</value>
   </data>
   <data name="BackToListButton" xml:space="preserve">
     <value>Listeye Dön</value>
@@ -328,5 +346,23 @@
   </data>
   <data name="NavHome" xml:space="preserve">
     <value>Genel Bakış</value>
+  </data>
+  <data name="RowNumberLabel" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="FilterButton" xml:space="preserve">
+    <value>Filtrele</value>
+  </data>
+  <data name="ClearFilterButton" xml:space="preserve">
+    <value>Temizle</value>
+  </data>
+  <data name="AllVehicleTypesOption" xml:space="preserve">
+    <value>-- Tüm Araç Tipleri --</value>
+  </data>
+  <data name="AllStatusesOption" xml:space="preserve">
+    <value>-- Tüm Durumlar --</value>
+  </data>
+  <data name="PlateNumberFilterPlaceholder" xml:space="preserve">
+    <value>Plaka ile ara...</value>
   </data>
 </root>

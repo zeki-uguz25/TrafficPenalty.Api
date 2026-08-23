@@ -1,13 +1,14 @@
-using Microsoft.EntityFrameworkCore;
 using TrafficPenalty.Application.Abstractions.Repositories;
+using TrafficPenalty.Application.Common.Paging;
 using TrafficPenalty.Application.Cqrs;
 using TrafficPenalty.Domain.Enums;
 
 namespace TrafficPenalty.Application.Handlers.Penalties.Queries;
 
-public class GetPenaltiesQueryRequest : IQuery<List<GetPenaltiesQueryResponse>>
+public class GetPenaltiesQueryRequest : PageRequest, IQuery<PageResult<GetPenaltiesQueryResponse>>
 {
     public PenaltyStatus? Status { get; set; }
+    public string? PlateNumber { get; set; }
 }
 
 public class GetPenaltiesQueryResponse
@@ -20,7 +21,7 @@ public class GetPenaltiesQueryResponse
     public DateTime CreatedAt { get; set; }
 }
 
-public class GetPenaltiesQueryHandler : IQueryHandler<GetPenaltiesQueryRequest, List<GetPenaltiesQueryResponse>>
+public class GetPenaltiesQueryHandler : IQueryHandler<GetPenaltiesQueryRequest, PageResult<GetPenaltiesQueryResponse>>
 {
     private readonly IPenaltyRepository _penaltyRepository;
 
@@ -29,12 +30,15 @@ public class GetPenaltiesQueryHandler : IQueryHandler<GetPenaltiesQueryRequest, 
         _penaltyRepository = penaltyRepository;
     }
 
-    public Task<List<GetPenaltiesQueryResponse>> HandleAsync(GetPenaltiesQueryRequest request, CancellationToken cancellationToken)
+    public Task<PageResult<GetPenaltiesQueryResponse>> HandleAsync(GetPenaltiesQueryRequest request, CancellationToken cancellationToken)
     {
         var query = _penaltyRepository.AsQueryable();
 
         if (request.Status.HasValue)
             query = query.Where(p => p.Status == request.Status.Value);
+
+        if (!string.IsNullOrWhiteSpace(request.PlateNumber))
+            query = query.Where(p => p.Vehicle!.PlateNumber.Contains(request.PlateNumber.Trim().ToUpper()));
 
         return query
             .OrderByDescending(p => p.CreatedAt)
@@ -47,6 +51,6 @@ public class GetPenaltiesQueryHandler : IQueryHandler<GetPenaltiesQueryRequest, 
                 Status = p.Status,
                 CreatedAt = p.CreatedAt
             })
-            .ToListAsync(cancellationToken);
+            .ToPageResultAsync(request, cancellationToken);
     }
 }

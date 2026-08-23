@@ -1,4 +1,5 @@
-@model List<TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltiesQueryResponse>
+@model TrafficPenalty.Application.Common.Paging.PageResult<TrafficPenalty.Application.Handlers.Penalties.Queries.GetPenaltiesQueryResponse>
+@using TrafficPenalty.Api.Common
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Penalties.Permissions
 @using TrafficPenalty.Application.Resources
@@ -15,6 +16,9 @@
         PenaltyStatus.Reddedildi => "badge badge-reddedildi",
         _ => "badge"
     };
+
+    var currentPlateNumber = Context.Request.Query["plateNumber"].ToString();
+    var currentStatus = Context.Request.Query["status"].ToString();
 }
 
 <div class="page-header">
@@ -28,10 +32,28 @@
     }
 </div>
 
+<form asp-action="Index" method="get" class="filter-bar">
+    <input type="text" name="plateNumber" class="form-control" placeholder="@ApplicationResources.PlateNumberFilterPlaceholder" value="@currentPlateNumber" />
+    <select name="status" class="form-control">
+        <option value="">@ApplicationResources.AllStatusesOption</option>
+        @foreach (var s in Enum.GetValues<PenaltyStatus>())
+        {
+            <option value="@s" selected="@(currentStatus == s.ToString())">@s</option>
+        }
+    </select>
+    <a asp-action="Index" class="btn btn-link">@ApplicationResources.ClearFilterButton</a>
+</form>
+
+@if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
+{
+    <div class="text-danger mb-3">@errorMessage</div>
+}
+
 <div class="table-wrap">
     <table>
         <thead>
             <tr>
+                <th>@ApplicationResources.RowNumberLabel</th>
                 <th>@ApplicationResources.PlateNumberLabel</th>
                 <th>@ApplicationResources.AmountLabel</th>
                 <th>@ApplicationResources.PenaltyDateLabel</th>
@@ -40,22 +62,37 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var penalty in Model)
+            @{
+                var rowNumber = (Model.CurrentPage - 1) * Model.PageSize;
+            }
+            @foreach (var penalty in Model.Items)
             {
+                rowNumber++;
                 <tr>
+                    <td class="numeric">@rowNumber</td>
                     <td>@penalty.VehiclePlateNumber</td>
                     <td class="amount">@penalty.Amount.ToString("N2") ₺</td>
                     <td>@penalty.PenaltyDate.ToString("dd.MM.yyyy")</td>
                     <td><span class="@BadgeClass(penalty.Status)">@penalty.Status</span></td>
-                    <td><a asp-action="Details" asp-route-id="@penalty.Id">@ApplicationResources.DetailLink</a></td>
+                    <td>
+                        <partial name="_ActionMenu" model="@(new ActionMenuViewModel
+                        {
+                            Id = penalty.Id,
+                            Controller = "Penalties",
+                            CanDelete = User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Delete),
+                            DeleteConfirmMessage = ApplicationResources.ConfirmDeletePenalty
+                        })" />
+                    </td>
                 </tr>
             }
-            @if (Model.Count == 0)
+            @if (Model.Items.Count == 0)
             {
                 <tr>
-                    <td colspan="5">@ApplicationResources.NoPenaltiesMessage</td>
+                    <td colspan="6">@ApplicationResources.NoPenaltiesMessage</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+
+<partial name="_Pagination" model="Model" />

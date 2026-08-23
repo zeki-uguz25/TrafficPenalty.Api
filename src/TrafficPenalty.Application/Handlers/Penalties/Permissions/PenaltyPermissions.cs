@@ -13,4 +13,5 @@ public static class PenaltyPermissions
     public const string RejectFinans = "Penalties.Reject.Finans";
 
     public const string Reopen = "Penalties.Reopen";
+    public const string Delete = "Penalties.Delete";
 }

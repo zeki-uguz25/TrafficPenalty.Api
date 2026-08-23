@@ -1,9 +1,13 @@
-@model List<TrafficPenalty.Application.Handlers.Vehicles.Queries.GetVehiclesQueryResponse>
+@model TrafficPenalty.Application.Common.Paging.PageResult<TrafficPenalty.Application.Handlers.Vehicles.Queries.GetVehiclesQueryResponse>
+@using TrafficPenalty.Api.Common
 @using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Handlers.Vehicles.Permissions
 @using TrafficPenalty.Application.Resources
+@using TrafficPenalty.Domain.Enums
 @{
     ViewData["Title"] = ApplicationResources.VehiclesPageTitle;
+    var currentPlateNumber = Context.Request.Query["plateNumber"].ToString();
+    var currentVehicleType = Context.Request.Query["vehicleType"].ToString();
 }
 
 <div class="page-header">
@@ -17,10 +21,28 @@
     }
 </div>
 
+<form asp-action="Index" method="get" class="filter-bar">
+    <input type="text" name="plateNumber" class="form-control" placeholder="@ApplicationResources.PlateNumberFilterPlaceholder" value="@currentPlateNumber" />
+    <select name="vehicleType" class="form-control">
+        <option value="">@ApplicationResources.AllVehicleTypesOption</option>
+        @foreach (var type in Enum.GetValues<VehicleType>())
+        {
+            <option value="@type" selected="@(currentVehicleType == type.ToString())">@type</option>
+        }
+    </select>
+    <a asp-action="Index" class="btn btn-link">@ApplicationResources.ClearFilterButton</a>
+</form>
+
+@if (TempData[TempDataKeys.ErrorMessage] is string errorMessage)
+{
+    <div class="text-danger mb-3">@errorMessage</div>
+}
+
 <div class="table-wrap">
     <table>
         <thead>
             <tr>
+                <th>@ApplicationResources.RowNumberLabel</th>
                 <th>@ApplicationResources.PlateNumberLabel</th>
                 <th>@ApplicationResources.VehicleTypeLabel</th>
                 <th>@ApplicationResources.BrandLabel</th>
@@ -29,29 +51,39 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var vehicle in Model)
+            @{
+                var rowNumber = (Model.CurrentPage - 1) * Model.PageSize;
+            }
+            @foreach (var vehicle in Model.Items)
             {
+                rowNumber++;
                 <tr>
+                    <td class="numeric">@rowNumber</td>
                     <td>@vehicle.PlateNumber</td>
                     <td>@vehicle.VehicleType</td>
                     <td>@vehicle.Brand</td>
                     <td>@vehicle.Model</td>
                     <td>
-                        <a asp-action="Details" asp-route-id="@vehicle.Id">@ApplicationResources.DetailLink</a>
-                        @if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update))
+                        <partial name="_ActionMenu" model="@(new ActionMenuViewModel
                         {
-                            <text> | </text>
-                            <a asp-action="Edit" asp-route-id="@vehicle.Id">@ApplicationResources.EditLink</a>
-                        }
+                            Id = vehicle.Id,
+                            Controller = "Vehicles",
+                            EditAction = "Edit",
+                            CanEdit = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update),
+                            CanDelete = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Delete),
+                            DeleteConfirmMessage = ApplicationResources.ConfirmDeleteVehicle
+                        })" />
                     </td>
                 </tr>
             }
-            @if (Model.Count == 0)
+            @if (Model.Items.Count == 0)
             {
                 <tr>
-                    <td colspan="5">@ApplicationResources.NoVehiclesMessage</td>
+                    <td colspan="6">@ApplicationResources.NoVehiclesMessage</td>
                 </tr>
             }
         </tbody>
     </table>
 </div>
+
+<partial name="_Pagination" model="Model" />

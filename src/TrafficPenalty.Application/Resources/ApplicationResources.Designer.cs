@@ -77,6 +77,8 @@ namespace TrafficPenalty.Application.Resources
 
         public static string PenaltyNotFound => ResourceManager.GetString("PenaltyNotFound", resourceCulture)!;
 
+        public static string VehicleHasPenaltiesCannotDelete => ResourceManager.GetString("VehicleHasPenaltiesCannotDelete", resourceCulture)!;
+
         public static string PenaltyDateCannotBeInFuture => ResourceManager.GetString("PenaltyDateCannotBeInFuture", resourceCulture)!;
 
         public static string UserNotAuthenticated => ResourceManager.GetString("UserNotAuthenticated", resourceCulture)!;
@@ -125,6 +127,16 @@ namespace TrafficPenalty.Application.Resources
         public static string DetailLink => ResourceManager.GetString("DetailLink", resourceCulture)!;
 
         public static string EditLink => ResourceManager.GetString("EditLink", resourceCulture)!;
+
+        public static string ViewLink => ResourceManager.GetString("ViewLink", resourceCulture)!;
+
+        public static string DeleteLink => ResourceManager.GetString("DeleteLink", resourceCulture)!;
+
+        public static string ActionsMenuLabel => ResourceManager.GetString("ActionsMenuLabel", resourceCulture)!;
+
+        public static string ConfirmDeleteVehicle => ResourceManager.GetString("ConfirmDeleteVehicle", resourceCulture)!;
+
+        public static string ConfirmDeletePenalty => ResourceManager.GetString("ConfirmDeletePenalty", resourceCulture)!;
 
         public static string BackToListButton => ResourceManager.GetString("BackToListButton", resourceCulture)!;
 
@@ -235,5 +247,17 @@ namespace TrafficPenalty.Application.Resources
         public static string NavSectionMain => ResourceManager.GetString("NavSectionMain", resourceCulture)!;
 
         public static string NavHome => ResourceManager.GetString("NavHome", resourceCulture)!;
+
+        public static string RowNumberLabel => ResourceManager.GetString("RowNumberLabel", resourceCulture)!;
+
+        public static string FilterButton => ResourceManager.GetString("FilterButton", resourceCulture)!;
+
+        public static string ClearFilterButton => ResourceManager.GetString("ClearFilterButton", resourceCulture)!;
+
+        public static string AllVehicleTypesOption => ResourceManager.GetString("AllVehicleTypesOption", resourceCulture)!;
+
+        public static string AllStatusesOption => ResourceManager.GetString("AllStatusesOption", resourceCulture)!;
+
+        public static string PlateNumberFilterPlaceholder => ResourceManager.GetString("PlateNumberFilterPlaceholder", resourceCulture)!;
     }
 }

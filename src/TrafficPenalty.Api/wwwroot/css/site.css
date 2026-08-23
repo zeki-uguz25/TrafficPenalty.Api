@@ -470,6 +470,27 @@ textarea.form-control {
 }
 
 /* ============================================================
+   Filter bar (Vehicles / Penalties list filters)
+   ============================================================ */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-bar .form-control {
+    width: auto;
+    min-width: 180px;
+}
+
+.filter-bar input[type="text"] {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* ============================================================
    Buttons
    ============================================================ */
 .btn {
@@ -507,6 +528,84 @@ textarea.form-control {
 .btn-link:hover {
     color: var(--ink);
     text-decoration: underline;
+}
+
+/* ============================================================
+   Action menu (kebab)
+   ============================================================ */
+.action-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.action-menu__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: none;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.action-menu__trigger:hover,
+.action-menu__trigger[aria-expanded="true"] {
+    background: var(--accent-wash);
+    color: var(--ink);
+}
+
+.action-menu__panel {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 150px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    z-index: 20;
+    padding: 0.35rem;
+}
+
+.action-menu.open .action-menu__panel {
+    display: block;
+}
+
+.action-menu__item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.65rem;
+    border-radius: 6px;
+    border: none;
+    background: none;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.action-menu__item:hover {
+    background: var(--accent-wash);
+}
+
+.action-menu__item--danger {
+    color: var(--danger);
+}
+
+.action-menu__item--danger:hover {
+    background: var(--danger-wash);
+}
+
+.action-menu__delete-form {
+    margin: 0;
 }
 
 /* ============================================================
@@ -656,6 +755,81 @@ form.mb-3 {
     padding: 1.25rem 1.5rem;
     box-shadow: var(--shadow-card);
     max-width: 520px;
+}
+
+/* ============================================================
+   Pagination
+   ============================================================ */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+}
+
+/* Sidebar'lı sayfalarda (app-shell içinde) sayfalama, içerik uzunluğundan bağımsız
+   olarak her zaman viewport'un en altına sabitlenir. */
+.app-content .pagination {
+    position: fixed;
+    left: var(--sidebar-w, 240px);
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    margin: 0;
+    padding: 0.85rem 1.75rem;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 12px -6px rgba(18, 24, 31, 0.08);
+    transition: left 0.2s ease;
+}
+
+.app-shell--collapsed .app-content .pagination {
+    left: var(--sidebar-w-collapsed, 68px);
+}
+
+/* Sabit çubuk içeriğin üstüne binmesin diye altına yer aç. */
+.app-content:has(.pagination) {
+    padding-bottom: 4.5rem;
+}
+
+.pagination__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.pagination__link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.pagination__link--active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.pagination__link--active:hover {
+    color: #fff;
+}
+
+.pagination__link--disabled {
+    pointer-events: none;
+    opacity: 0.35;
 }
 
 /* ============================================================
