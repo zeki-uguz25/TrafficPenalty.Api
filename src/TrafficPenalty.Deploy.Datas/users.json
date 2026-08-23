@@ -19,5 +19,12 @@
     "LastName": "Kullanıcı",
     "Password": "Password1!",
     "RoleCode": "Finans"
+  },
+  {
+    "Email": "gorevli@trafficpenalty.local",
+    "FirstName": "Görevli",
+    "LastName": "Kullanıcı",
+    "Password": "Password1!",
+    "RoleCode": "Gorevli"
   }
 ]

@@ -50,7 +50,7 @@ public class PenaltiesController : BaseController
     {
         var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest { PageSize = int.MaxValue }, cancellationToken);
         ViewBag.Vehicles = vehicles.Items;
-        return View();
+        return IsAjaxRequest ? PartialView("_CreateForm", new CreatePenaltyCommandRequest()) : View();
     }
 
     [Permission(PenaltyPermissions.Create)]
@@ -61,12 +61,14 @@ public class PenaltiesController : BaseController
         return await ExecuteCommandAsync<int>(
             request,
             _sender,
-            onSuccess: () => RedirectToAction(nameof(Index)),
+            onSuccess: () => IsAjaxRequest
+                ? Json(new { success = true, redirectUrl = Url.Action(nameof(Index)) })
+                : RedirectToAction(nameof(Index)),
             onValidationError: async () =>
             {
                 var vehicles = await _sender.SendAsync(new GetVehiclesQueryRequest { PageSize = int.MaxValue }, cancellationToken);
                 ViewBag.Vehicles = vehicles.Items;
-                return View(request);
+                return IsAjaxRequest ? PartialView("_CreateForm", request) : View(request);
             },
             cancellationToken);
     }

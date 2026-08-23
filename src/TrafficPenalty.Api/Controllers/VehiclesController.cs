@@ -40,14 +40,14 @@ public class VehiclesController : BaseController
         if (vehicle is null)
             return NotFound();
 
-        return View(vehicle);
+        return IsAjaxRequest ? PartialView("_DetailsView", vehicle) : View(vehicle);
     }
 
     [Permission(VehiclePermissions.Create)]
     [HttpGet]
     public IActionResult Create()
     {
-        return View();
+        return IsAjaxRequest ? PartialView("_CreateForm", new CreateVehicleCommandRequest()) : View();
     }
 
     [Permission(VehiclePermissions.Create)]
@@ -58,8 +58,10 @@ public class VehiclesController : BaseController
         return ExecuteCommandAsync<int>(
             request,
             _sender,
-            onSuccess: () => RedirectToAction(nameof(Index)),
-            onValidationError: () => View(request),
+            onSuccess: () => IsAjaxRequest
+                ? Json(new { success = true, redirectUrl = Url.Action(nameof(Index)) })
+                : RedirectToAction(nameof(Index)),
+            onValidationError: () => IsAjaxRequest ? PartialView("_CreateForm", request) : View(request),
             cancellationToken);
     }
 
@@ -81,7 +83,7 @@ public class VehiclesController : BaseController
             Model = vehicle.Model
         };
 
-        return View(request);
+        return IsAjaxRequest ? PartialView("_EditForm", request) : View(request);
     }
 
     [Permission(VehiclePermissions.Update)]
@@ -92,8 +94,10 @@ public class VehiclesController : BaseController
         return ExecuteCommandAsync<bool>(
             request,
             _sender,
-            onSuccess: () => RedirectToAction(nameof(Index)),
-            onValidationError: () => View(request),
+            onSuccess: () => IsAjaxRequest
+                ? Json(new { success = true, redirectUrl = Url.Action(nameof(Index)) })
+                : RedirectToAction(nameof(Index)),
+            onValidationError: () => IsAjaxRequest ? PartialView("_EditForm", request) : View(request),
             cancellationToken);
     }
 

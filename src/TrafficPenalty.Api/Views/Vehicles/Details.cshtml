@@ -1,38 +1,7 @@
 @model TrafficPenalty.Application.Handlers.Vehicles.Queries.GetVehicleDetailQueryResponse
-@using TrafficPenalty.Application.Common
-@using TrafficPenalty.Application.Handlers.Vehicles.Permissions
 @using TrafficPenalty.Application.Resources
 @{
     ViewData["Title"] = ApplicationResources.VehicleDetailPageTitle;
 }
 
-<h2>@ApplicationResources.VehicleDetailPageTitle</h2>
-
-<dl>
-    <dt>@ApplicationResources.PlateNumberLabel</dt>
-    <dd>@Model.PlateNumber</dd>
-
-    <dt>@ApplicationResources.VehicleTypeLabel</dt>
-    <dd>@Model.VehicleType</dd>
-
-    <dt>@ApplicationResources.BrandLabel</dt>
-    <dd>@Model.Brand</dd>
-
-    <dt>@ApplicationResources.ModelLabel</dt>
-    <dd>@Model.Model</dd>
-
-    <dt>@ApplicationResources.CreatedAtLabel</dt>
-    <dd>@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
-
-    @if (Model.UpdatedAt.HasValue)
-    {
-        <dt>@ApplicationResources.UpdatedAtLabel</dt>
-        <dd>@Model.UpdatedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</dd>
-    }
-</dl>
-
-@if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update))
-{
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@ApplicationResources.EditLink</a>
-}
-<a asp-action="Index" class="btn btn-link">@ApplicationResources.BackToListButton</a>
+<partial name="_DetailsView" model="Model" />

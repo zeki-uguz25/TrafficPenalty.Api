@@ -28,7 +28,7 @@
     </div>
     @if (User.HasClaim(PermissionClaimTypes.Permission, PenaltyPermissions.Create))
     {
-        <a asp-action="Create" class="btn btn-primary">@ApplicationResources.CreatePenaltyButton</a>
+        <a asp-action="Create" class="btn btn-primary" data-modal-url="@Url.Action("Create")">@ApplicationResources.CreatePenaltyButton</a>
     }
 </div>
 

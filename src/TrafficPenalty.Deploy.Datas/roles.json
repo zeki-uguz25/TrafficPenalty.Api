@@ -38,5 +38,18 @@
       "Penalties.Approve.Finans",
       "Penalties.Reject.Finans"
     ]
+  },
+  {
+    "Code": "Gorevli",
+    "Name": "Görevli",
+    "Permissions": [
+      "Vehicles.GetList",
+      "Vehicles.GetDetail",
+      "Vehicles.Create",
+      "Vehicles.Update",
+      "Penalties.GetList",
+      "Penalties.GetDetail",
+      "Penalties.Create"
+    ]
   }
 ]

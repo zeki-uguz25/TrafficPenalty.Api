@@ -85,9 +85,16 @@ else
     </div>
 }
 
+    <div class="modal-overlay" id="app-modal" hidden>
+        <div class="modal-dialog" role="dialog" aria-modal="true">
+            <div id="app-modal-body"></div>
+        </div>
+    </div>
+
     <script src="~/js/sidebar.js" asp-append-version="true"></script>
     <script src="~/js/filter-autosubmit.js" asp-append-version="true"></script>
     <script src="~/js/action-menu.js" asp-append-version="true"></script>
+    <script src="~/js/modal.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

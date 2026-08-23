@@ -13,6 +13,13 @@ namespace TrafficPenalty.Api.Controllers;
 public abstract class BaseController : Controller
 {
     /// <summary>
+    /// modal.js'in fetch/form-submit isteklerinde gönderdiği başlığa bakarak isteğin
+    /// modal içinden mi (partial/JSON dönmeli) yoksa normal sayfa navigasyonundan mı
+    /// (tam View/redirect dönmeli) geldiğini ayırt eder.
+    /// </summary>
+    protected bool IsAjaxRequest => Request.Headers["X-Requested-With"] == "XMLHttpRequest";
+
+    /// <summary>
     /// Başarısız olunca aynı sayfayı (View ile) formu koruyarak tekrar gösterir.
     /// </summary>
     protected async Task<IActionResult> ExecuteCommandAsync<TResponse>(

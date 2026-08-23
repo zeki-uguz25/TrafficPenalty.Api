@@ -9,4 +9,5 @@ public static class Roles
     public const string Admin = "Admin";
     public const string Yonetici = "Yonetici";
     public const string Finans = "Finans";
+    public const string Gorevli = "Gorevli";
 }

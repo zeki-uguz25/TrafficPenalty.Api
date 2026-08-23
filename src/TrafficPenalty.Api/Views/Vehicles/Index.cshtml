@@ -17,7 +17,7 @@
     </div>
     @if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Create))
     {
-        <a asp-action="Create" class="btn btn-primary">@ApplicationResources.CreateVehicleButton</a>
+        <a asp-action="Create" class="btn btn-primary" data-modal-url="@Url.Action("Create")">@ApplicationResources.CreateVehicleButton</a>
     }
 </div>
 
@@ -71,7 +71,9 @@
                             EditAction = "Edit",
                             CanEdit = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update),
                             CanDelete = User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Delete),
-                            DeleteConfirmMessage = ApplicationResources.ConfirmDeleteVehicle
+                            DeleteConfirmMessage = ApplicationResources.ConfirmDeleteVehicle,
+                            DetailsIsModal = true,
+                            EditIsModal = true
                         })" />
                     </td>
                 </tr>
