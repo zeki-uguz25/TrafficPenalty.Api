@@ -211,5 +211,29 @@ namespace TrafficPenalty.Application.Resources
         public static string NewStatusLabel => ResourceManager.GetString("NewStatusLabel", resourceCulture)!;
 
         public static string NoApprovalHistoryMessage => ResourceManager.GetString("NoApprovalHistoryMessage", resourceCulture)!;
+
+        public static string VehiclesEyebrow => ResourceManager.GetString("VehiclesEyebrow", resourceCulture)!;
+
+        public static string PenaltiesEyebrow => ResourceManager.GetString("PenaltiesEyebrow", resourceCulture)!;
+
+        public static string DashboardEyebrow => ResourceManager.GetString("DashboardEyebrow", resourceCulture)!;
+
+        public static string TotalVehiclesLabel => ResourceManager.GetString("TotalVehiclesLabel", resourceCulture)!;
+
+        public static string PendingApprovalLabel => ResourceManager.GetString("PendingApprovalLabel", resourceCulture)!;
+
+        public static string CompletedPenaltiesLabel => ResourceManager.GetString("CompletedPenaltiesLabel", resourceCulture)!;
+
+        public static string RejectedPenaltiesLabel => ResourceManager.GetString("RejectedPenaltiesLabel", resourceCulture)!;
+
+        public static string QuickActionsTitle => ResourceManager.GetString("QuickActionsTitle", resourceCulture)!;
+
+        public static string ViewVehiclesAction => ResourceManager.GetString("ViewVehiclesAction", resourceCulture)!;
+
+        public static string ViewPenaltiesAction => ResourceManager.GetString("ViewPenaltiesAction", resourceCulture)!;
+
+        public static string NavSectionMain => ResourceManager.GetString("NavSectionMain", resourceCulture)!;
+
+        public static string NavHome => ResourceManager.GetString("NavHome", resourceCulture)!;
     }
 }

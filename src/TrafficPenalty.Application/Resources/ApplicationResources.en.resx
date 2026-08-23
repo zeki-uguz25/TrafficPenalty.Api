@@ -293,4 +293,40 @@
   <data name="NoApprovalHistoryMessage" xml:space="preserve">
     <value>No actions have been taken yet.</value>
   </data>
+  <data name="VehiclesEyebrow" xml:space="preserve">
+    <value>Vehicle Registry</value>
+  </data>
+  <data name="PenaltiesEyebrow" xml:space="preserve">
+    <value>Approval Workflow</value>
+  </data>
+  <data name="DashboardEyebrow" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="TotalVehiclesLabel" xml:space="preserve">
+    <value>Registered Vehicles</value>
+  </data>
+  <data name="PendingApprovalLabel" xml:space="preserve">
+    <value>Pending Approval</value>
+  </data>
+  <data name="CompletedPenaltiesLabel" xml:space="preserve">
+    <value>Completed Penalties</value>
+  </data>
+  <data name="RejectedPenaltiesLabel" xml:space="preserve">
+    <value>Rejected Penalties</value>
+  </data>
+  <data name="QuickActionsTitle" xml:space="preserve">
+    <value>Quick Actions</value>
+  </data>
+  <data name="ViewVehiclesAction" xml:space="preserve">
+    <value>View Vehicles</value>
+  </data>
+  <data name="ViewPenaltiesAction" xml:space="preserve">
+    <value>View Penalties</value>
+  </data>
+  <data name="NavSectionMain" xml:space="preserve">
+    <value>Main Menu</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>Overview</value>
+  </data>
 </root>

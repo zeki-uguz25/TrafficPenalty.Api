@@ -4,6 +4,7 @@ using TrafficPenalty.Application.Abstractions.Services;
 using TrafficPenalty.Application.Cqrs;
 using TrafficPenalty.Application.Handlers.Auths.Commands;
 using TrafficPenalty.Application.Handlers.Auths.Queries;
+using TrafficPenalty.Application.Handlers.Dashboard.Queries;
 using TrafficPenalty.Application.Handlers.Penalties.Commands;
 using TrafficPenalty.Application.Handlers.Penalties.Queries;
 using TrafficPenalty.Application.Handlers.Vehicles.Commands;
@@ -42,6 +43,8 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<ICommandHandler<ReopenPenaltyCommandRequest, bool>, ReopenPenaltyCommandHandler>();
         services.AddScoped<IQueryHandler<GetPenaltiesQueryRequest, List<GetPenaltiesQueryResponse>>, GetPenaltiesQueryHandler>();
         services.AddScoped<IQueryHandler<GetPenaltyDetailQueryRequest, GetPenaltyDetailQueryResponse?>, GetPenaltyDetailQueryHandler>();
+
+        services.AddScoped<IQueryHandler<GetDashboardSummaryQueryRequest, GetDashboardSummaryQueryResponse>, GetDashboardSummaryQueryHandler>();
 
         return services;
     }

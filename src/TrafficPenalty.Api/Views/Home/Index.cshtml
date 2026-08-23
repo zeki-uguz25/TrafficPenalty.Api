@@ -1,7 +1,43 @@
+@model TrafficPenalty.Application.Handlers.Dashboard.Queries.GetDashboardSummaryQueryResponse
 @using TrafficPenalty.Application.Resources
 @{
     ViewData["Title"] = ApplicationResources.AppTitle;
 }
 
-<h2>@string.Format(ApplicationResources.WelcomeMessage, User.Identity?.Name)</h2>
-<p>@ApplicationResources.HomePageHint</p>
+<div class="page-header">
+    <div>
+        <span class="page-eyebrow">@ApplicationResources.DashboardEyebrow</span>
+        <h2>@string.Format(ApplicationResources.WelcomeMessage, User.Identity?.Name)</h2>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <span class="stat-card__value">@Model.TotalVehicles</span>
+        <span class="stat-card__label">@ApplicationResources.TotalVehiclesLabel</span>
+    </div>
+    <div class="stat-card stat-card--pending">
+        <span class="stat-card__value">@Model.PendingApprovalCount</span>
+        <span class="stat-card__label">@ApplicationResources.PendingApprovalLabel</span>
+    </div>
+    <div class="stat-card stat-card--done">
+        <span class="stat-card__value">@Model.CompletedCount</span>
+        <span class="stat-card__label">@ApplicationResources.CompletedPenaltiesLabel</span>
+    </div>
+    <div class="stat-card stat-card--rejected">
+        <span class="stat-card__value">@Model.RejectedCount</span>
+        <span class="stat-card__label">@ApplicationResources.RejectedPenaltiesLabel</span>
+    </div>
+</div>
+
+<h3>@ApplicationResources.QuickActionsTitle</h3>
+<div class="quick-actions">
+    <a asp-controller="Vehicles" asp-action="Index" class="quick-action-card">
+        <span class="quick-action-card__title">@ApplicationResources.ViewVehiclesAction</span>
+        <span class="quick-action-card__hint">@ApplicationResources.VehiclesEyebrow</span>
+    </a>
+    <a asp-controller="Penalties" asp-action="Index" class="quick-action-card">
+        <span class="quick-action-card__title">@ApplicationResources.ViewPenaltiesAction</span>
+        <span class="quick-action-card__hint">@ApplicationResources.PenaltiesEyebrow</span>
+    </a>
+</div>

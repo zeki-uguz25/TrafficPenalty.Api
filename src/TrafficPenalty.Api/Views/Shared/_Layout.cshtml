@@ -1,50 +1,91 @@
+@using TrafficPenalty.Application.Common
 @using TrafficPenalty.Application.Resources
+@{
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    string NavClass(string controllerName) =>
+        string.Equals(currentController, controllerName, StringComparison.OrdinalIgnoreCase)
+            ? "app-sidebar__link active"
+            : "app-sidebar__link";
+}
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - @ApplicationResources.AppTitle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        (function () {
+            if (localStorage.getItem("sidebar-collapsed") === "1") {
+                document.documentElement.classList.add("sidebar-collapsed-init");
+            }
+        })();
+    </script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="container">
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">@ApplicationResources.AppTitle</a>
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <ul class="navbar-nav">
-                        <li><a asp-controller="Vehicles" asp-action="Index">@ApplicationResources.NavVehicles</a></li>
-                        <li><a asp-controller="Penalties" asp-action="Index">@ApplicationResources.NavPenalties</a></li>
-                    </ul>
-                }
+@if (isAuthenticated)
+{
+    <div class="app-shell js-app-shell">
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="app-sidebar__brand">
+                <span class="app-sidebar__logo" aria-hidden="true">🚦</span>
+                <span class="app-sidebar__brand-text">@ApplicationResources.AppTitle</span>
+            </div>
+            <nav class="app-sidebar__nav">
+                <span class="app-sidebar__section-label">@ApplicationResources.NavSectionMain</span>
+                <a class="@NavClass("Home")" asp-controller="Home" asp-action="Index">
+                    <span class="app-sidebar__icon" aria-hidden="true">⌂</span>
+                    <span class="app-sidebar__text">@ApplicationResources.NavHome</span>
+                </a>
+                <a class="@NavClass("Vehicles")" asp-controller="Vehicles" asp-action="Index">
+                    <span class="app-sidebar__icon" aria-hidden="true">🚗</span>
+                    <span class="app-sidebar__text">@ApplicationResources.NavVehicles</span>
+                </a>
+                <a class="@NavClass("Penalties")" asp-controller="Penalties" asp-action="Index">
+                    <span class="app-sidebar__icon" aria-hidden="true">📋</span>
+                    <span class="app-sidebar__text">@ApplicationResources.NavPenalties</span>
+                </a>
+            </nav>
+            <button type="button" class="app-sidebar__collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar">
+                <span aria-hidden="true">«</span>
+            </button>
+        </aside>
+
+        <div class="app-main">
+            <header class="app-topbar">
                 <div class="language-switcher">
                     <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="tr" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">TR</a>
                     <span>|</span>
                     <a asp-controller="Language" asp-action="SetLanguage" asp-route-culture="en" asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)">EN</a>
                 </div>
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <form asp-controller="Auths" asp-action="Logout" method="post" class="logout-form">
-                        <span class="user-name">@User.Identity.Name</span>
-                        <button type="submit" class="btn btn-link">@ApplicationResources.Logout</button>
-                    </form>
-                }
-            </div>
-        </nav>
-    </header>
+                <form asp-controller="Auths" asp-action="Logout" method="post" class="logout-form">
+                    <span class="user-name">@User.Identity!.Name</span>
+                    <button type="submit" class="btn btn-link">@ApplicationResources.Logout</button>
+                </form>
+            </header>
 
+            <main class="app-content">
+                @RenderBody()
+            </main>
+
+            <footer class="footer">
+                &copy; @DateTime.Now.Year - @ApplicationResources.AppTitle
+            </footer>
+        </div>
+    </div>
+}
+else
+{
     <div class="container main-content">
         @RenderBody()
     </div>
+}
 
-    <footer class="footer">
-        <div class="container">
-            &copy; @DateTime.Now.Year - @ApplicationResources.AppTitle
-        </div>
-    </footer>
-
+    <script src="~/js/sidebar.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

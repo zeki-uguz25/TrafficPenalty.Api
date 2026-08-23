@@ -7,46 +7,51 @@
 }
 
 <div class="page-header">
-    <h2>@ApplicationResources.VehiclesPageTitle</h2>
+    <div>
+        <span class="page-eyebrow">@ApplicationResources.VehiclesEyebrow</span>
+        <h2>@ApplicationResources.VehiclesPageTitle</h2>
+    </div>
     @if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Create))
     {
         <a asp-action="Create" class="btn btn-primary">@ApplicationResources.CreateVehicleButton</a>
     }
 </div>
 
-<table>
-    <thead>
-        <tr>
-            <th>@ApplicationResources.PlateNumberLabel</th>
-            <th>@ApplicationResources.VehicleTypeLabel</th>
-            <th>@ApplicationResources.BrandLabel</th>
-            <th>@ApplicationResources.ModelLabel</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var vehicle in Model)
-        {
+<div class="table-wrap">
+    <table>
+        <thead>
             <tr>
-                <td>@vehicle.PlateNumber</td>
-                <td>@vehicle.VehicleType</td>
-                <td>@vehicle.Brand</td>
-                <td>@vehicle.Model</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@vehicle.Id">@ApplicationResources.DetailLink</a>
-                    @if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update))
-                    {
-                        <text> | </text>
-                        <a asp-action="Edit" asp-route-id="@vehicle.Id">@ApplicationResources.EditLink</a>
-                    }
-                </td>
+                <th>@ApplicationResources.PlateNumberLabel</th>
+                <th>@ApplicationResources.VehicleTypeLabel</th>
+                <th>@ApplicationResources.BrandLabel</th>
+                <th>@ApplicationResources.ModelLabel</th>
+                <th></th>
             </tr>
-        }
-        @if (Model.Count == 0)
-        {
-            <tr>
-                <td colspan="5">@ApplicationResources.NoVehiclesMessage</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var vehicle in Model)
+            {
+                <tr>
+                    <td>@vehicle.PlateNumber</td>
+                    <td>@vehicle.VehicleType</td>
+                    <td>@vehicle.Brand</td>
+                    <td>@vehicle.Model</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@vehicle.Id">@ApplicationResources.DetailLink</a>
+                        @if (User.HasClaim(PermissionClaimTypes.Permission, VehiclePermissions.Update))
+                        {
+                            <text> | </text>
+                            <a asp-action="Edit" asp-route-id="@vehicle.Id">@ApplicationResources.EditLink</a>
+                        }
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="5">@ApplicationResources.NoVehiclesMessage</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

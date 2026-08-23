@@ -293,4 +293,40 @@
   <data name="NoApprovalHistoryMessage" xml:space="preserve">
     <value>Henüz bir işlem yapılmadı.</value>
   </data>
+  <data name="VehiclesEyebrow" xml:space="preserve">
+    <value>Araç Envanteri</value>
+  </data>
+  <data name="PenaltiesEyebrow" xml:space="preserve">
+    <value>Onay Süreci</value>
+  </data>
+  <data name="DashboardEyebrow" xml:space="preserve">
+    <value>Genel Bakış</value>
+  </data>
+  <data name="TotalVehiclesLabel" xml:space="preserve">
+    <value>Kayıtlı Araç</value>
+  </data>
+  <data name="PendingApprovalLabel" xml:space="preserve">
+    <value>Onay Bekleyen Ceza</value>
+  </data>
+  <data name="CompletedPenaltiesLabel" xml:space="preserve">
+    <value>Tamamlanan Ceza</value>
+  </data>
+  <data name="RejectedPenaltiesLabel" xml:space="preserve">
+    <value>Reddedilen Ceza</value>
+  </data>
+  <data name="QuickActionsTitle" xml:space="preserve">
+    <value>Hızlı İşlemler</value>
+  </data>
+  <data name="ViewVehiclesAction" xml:space="preserve">
+    <value>Araçları Görüntüle</value>
+  </data>
+  <data name="ViewPenaltiesAction" xml:space="preserve">
+    <value>Cezaları Görüntüle</value>
+  </data>
+  <data name="NavSectionMain" xml:space="preserve">
+    <value>Ana Menü</value>
+  </data>
+  <data name="NavHome" xml:space="preserve">
+    <value>Genel Bakış</value>
+  </data>
 </root>

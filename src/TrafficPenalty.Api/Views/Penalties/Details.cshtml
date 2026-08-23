@@ -93,34 +93,36 @@
 }
 
 <h3>@ApplicationResources.ApprovalHistoryTitle</h3>
-<table>
-    <thead>
-        <tr>
-            <th>@ApplicationResources.DateLabel</th>
-            <th>@ApplicationResources.ActionLabel</th>
-            <th>@ApplicationResources.PreviousStatusLabel</th>
-            <th>@ApplicationResources.NewStatusLabel</th>
-            <th>@ApplicationResources.DescriptionOnlyLabel</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var history in Model.ApprovalHistories)
-        {
+<div class="table-wrap">
+    <table>
+        <thead>
             <tr>
-                <td>@history.ActionDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
-                <td>@history.ActionType</td>
-                <td>@history.PreviousStatus</td>
-                <td>@history.NewStatus</td>
-                <td>@history.Description</td>
+                <th>@ApplicationResources.DateLabel</th>
+                <th>@ApplicationResources.ActionLabel</th>
+                <th>@ApplicationResources.PreviousStatusLabel</th>
+                <th>@ApplicationResources.NewStatusLabel</th>
+                <th>@ApplicationResources.DescriptionOnlyLabel</th>
             </tr>
-        }
-        @if (Model.ApprovalHistories.Count == 0)
-        {
-            <tr>
-                <td colspan="5">@ApplicationResources.NoApprovalHistoryMessage</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var history in Model.ApprovalHistories)
+            {
+                <tr>
+                    <td>@history.ActionDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@history.ActionType</td>
+                    <td>@history.PreviousStatus</td>
+                    <td>@history.NewStatus</td>
+                    <td>@history.Description</td>
+                </tr>
+            }
+            @if (Model.ApprovalHistories.Count == 0)
+            {
+                <tr>
+                    <td colspan="5">@ApplicationResources.NoApprovalHistoryMessage</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
 <a asp-action="Index" class="btn btn-link">@ApplicationResources.BackToListButton</a>
